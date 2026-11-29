@@ -1,3 +1,11 @@
+const MENU_ID = 'lens-it';
+
 export default defineBackground(() => {
-  console.log('Hello background!', { id: browser.runtime.id });
+  browser.runtime.onInstalled.addListener(() => {
+    browser.contextMenus.create({
+      id: MENU_ID,
+      title: 'Lens it',
+      contexts: ['selection'],
+    });
+  });
 });
