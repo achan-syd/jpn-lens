@@ -5,6 +5,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   srcDir: 'src',
   modules: ['@wxt-dev/module-react'],
+  manifest: {
+    name: 'jpn-lens',
+    permissions: ['contextMenus', 'sidePanel', 'storage'],
+  },
   vite: () => ({
     plugins: [tailwindcss()],
   }),
