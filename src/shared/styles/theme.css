@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+/* Design tokens. Components use semantic classes (bg-surface, text-muted),
+   so restyling the UI means editing these values. */
+@theme {
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f5f4;
+  --color-border: #e7e5e4;
+  --color-text: #1c1917;
+  --color-muted: #78716c;
+  --color-accent: #4f46e5;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius-card: 0.75rem;
+}
