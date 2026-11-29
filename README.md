@@ -4,23 +4,26 @@ A Chrome extension for Japanese learning. Highlight Japanese text on a page and 
 
 ## Setup
 
-Requires Node 22+ and pnpm.
+Requires Node 22+, [pnpm](https://pnpm.io) and [just](https://github.com/casey/just).
 
 ```sh
-pnpm install   # also installs git hooks (lint, format, type check on commit)
-pnpm dev       # opens Chrome with the extension loaded
+just install   # also installs git hooks (lint, format, type check on commit)
+just dev       # opens Chrome with the extension loaded
 ```
 
 To load it manually: `chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`.
 
-## Scripts
+## Commands
+
+Run `just` to list everything.
 
 ```sh
-pnpm build         # production build
-pnpm compile       # type check
-pnpm lint          # ESLint
-pnpm format        # Prettier
-pnpm test          # Vitest
+just build     # production build
+just compile   # type check
+just lint      # ESLint
+just format    # Prettier
+just test      # Vitest
+just check     # everything CI runs
 ```
 
 ## Architecture
