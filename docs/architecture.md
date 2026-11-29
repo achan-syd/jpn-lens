@@ -22,9 +22,9 @@ src/
 │       ├── providers/      adapters for external APIs
 │       ├── hooks/          state and logic for the UI
 │       └── components/     rendering only
-    ├── styles/
-    │   └── theme.css       Tailwind import and design tokens
-    ├── components/         generic UI primitives (Button, Card, Tabs)
-    ├── languages.ts
-    └── messages.ts
+├── styles/
+│   └── theme.css       Tailwind import and design tokens
+├── components/         generic UI primitives (Button, Card, Tabs)
+├── languages.ts
+└── messages.ts
 ```
