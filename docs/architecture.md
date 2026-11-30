@@ -4,8 +4,9 @@
 
 ```mermaid
 flowchart LR
-  A[Content script<br/>reads highlight] -->|selection| B[Background worker<br/>calls external APIs]
-  B -->|result| C[Side panel<br/>shows translation]
+  A[Right-click<br/>Lens it] --> B[Background worker<br/>saves the selected text]
+  B --> C[(Session storage)]
+  C --> D[Side panel<br/>shows the selected text]
 ```
 
 ## Layout
@@ -17,14 +18,22 @@ src/
 │   ├── content.ts
 │   └── sidepanel/
 ├── modules/                one folder per feature
-│   └── translation/
+│   ├── retrieval/          the highlighted text: save, read, show
+│   │   ├── index.ts        public API, no React
+│   │   ├── ui.ts           public API, React
+│   │   ├── storage/        saves and reads the text
+│   │   ├── hooks/          state and logic for the UI
+│   │   └── components/     rendering only
+│   └── translation/        placeholders for now
 │       ├── model/          types and interfaces
 │       ├── providers/      adapters for external APIs
-│       ├── hooks/          state and logic for the UI
-│       └── components/     rendering only
-├── styles/
-│   └── theme.css       Tailwind import and design tokens
-├── components/         generic UI primitives (Button, Card, Tabs)
-├── languages.ts
-└── messages.ts
+│       ├── hooks/
+│       └── components/
+└── shared/                 used by 2+ modules
+    ├── styles/
+    │   └── theme.css       Tailwind import and design tokens
+    ├── languages.ts
+    └── messages.ts
 ```
+
+Module boundaries are enforced by ESLint: code outside a module imports only `index.ts` or `ui.ts`, and components never import `storage/` or `providers/`.
