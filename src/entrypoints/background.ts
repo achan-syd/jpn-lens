@@ -1,4 +1,4 @@
-import { saveSelectedText } from '@/modules/retrieval';
+import {saveSelectedText} from '@/modules/retrieval';
 
 const LENS_MENU_ITEM_ID = 'lens-it';
 
@@ -13,7 +13,7 @@ export default defineBackground(() => {
 
   browser.contextMenus.onClicked.addListener((info, tab) => {
     if (info.menuItemId !== LENS_MENU_ITEM_ID || tab?.id === undefined) return;
-    void browser.sidePanel.open({ tabId: tab.id });
+    void browser.sidePanel.open({tabId: tab.id});
     void saveSelectedText(info.selectionText ?? '');
   });
 });

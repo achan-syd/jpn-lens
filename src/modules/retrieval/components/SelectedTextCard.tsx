@@ -2,7 +2,7 @@ type SelectedTextCardProps = {
   selectedText: string;
 };
 
-export function SelectedTextCard({ selectedText }: SelectedTextCardProps) {
+export function SelectedTextCard({selectedText}: SelectedTextCardProps) {
   if (!selectedText) {
     return (
       <p className="mt-4 text-muted">

@@ -1,4 +1,4 @@
-import type { Browser } from 'wxt/browser';
+import type {Browser} from 'wxt/browser';
 
 const SELECTED_TEXT_STORAGE_KEY = 'selectedText';
 

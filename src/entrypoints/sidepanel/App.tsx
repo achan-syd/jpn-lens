@@ -1,4 +1,4 @@
-import { SelectedTextCard, useSelectedText } from '@/modules/retrieval/ui';
+import {SelectedTextCard, useSelectedText} from '@/modules/retrieval/ui';
 
 export default function App() {
   const selectedText = useSelectedText();
