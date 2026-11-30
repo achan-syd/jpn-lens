@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  A[Content script<br/>watches highlights] -->|text-highlighted message| B[Background worker<br/>saves the selected text]
+  A[Content script<br/>watches highlights] -->|text-highlighted message| B[Background worker<br/>classifies and saves the text]
   M[Right-click<br/>Lens it] --> B
   B --> C[(Session storage)]
   C --> D[Side panel<br/>shows the selected text]
@@ -19,10 +19,15 @@ src/
 │   ├── content.ts
 │   └── sidepanel/
 ├── modules/                one folder per feature
+│   ├── decomposer/         classifies a selection: empty, word or passage
+│   │   ├── index.ts        public API
+│   │   ├── model/          types and the language-agnostic classifier
+│   │   └── languages/      per-language rules (japanese.ts)
 │   ├── retrieval/          the highlighted text: save, read, show
 │   │   ├── index.ts        public API, no React
 │   │   ├── ui.ts           public API, React
-│   │   ├── storage/        saves and reads the text
+│   │   ├── model/          the SelectedText type
+│   │   ├── storage/        saves and reads the selection
 │   │   ├── hooks/          state and logic for the UI
 │   │   └── components/     rendering only
 │   └── translation/        placeholders for now
