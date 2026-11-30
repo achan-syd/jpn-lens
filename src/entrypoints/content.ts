@@ -1,4 +1,4 @@
-import type { TextHighlightedMessage } from '@/shared/messages';
+import type {TextHighlightedMessage} from '@/shared/messages';
 
 export default defineContentScript({
   matches: ['<all_urls>'],
@@ -11,7 +11,7 @@ export default defineContentScript({
         type: 'text-highlighted',
         text: selectedText,
       };
-      browser.runtime.sendMessage(message).catch((error) => {
+      browser.runtime.sendMessage(message).catch(error => {
         console.warn('jpn-lens: could not send the selection', error);
       });
     });

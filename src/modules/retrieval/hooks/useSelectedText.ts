@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { getSelectedText, watchSelectedText } from '../selectedText';
+import {useEffect, useState} from 'react';
+import {getSelectedText, watchSelectedText} from '../storage/selectedText';
 
 /** The latest highlighted text, kept in sync with storage. */
 export function useSelectedText(): string {
