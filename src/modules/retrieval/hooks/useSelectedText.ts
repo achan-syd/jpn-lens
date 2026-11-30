@@ -1,9 +1,10 @@
 import {useEffect, useState} from 'react';
+import {EMPTY_SELECTED_TEXT, type SelectedText} from '../model/types';
 import {getSelectedText, watchSelectedText} from '../storage/selectedText';
 
-/** The latest highlighted text, kept in sync with storage. */
-export function useSelectedText(): string {
-  const [selectedText, setSelectedText] = useState('');
+/** The saved selection, kept in sync with storage. */
+export function useSelectedText(): SelectedText {
+  const [selectedText, setSelectedText] = useState(EMPTY_SELECTED_TEXT);
 
   useEffect(() => {
     void getSelectedText().then(setSelectedText);

@@ -1,36 +1,50 @@
 import type {Browser} from 'wxt/browser';
+import {EMPTY_SELECTED_TEXT, type SelectedText} from '../model/types';
 
 const SELECTED_TEXT_STORAGE_KEY = 'selectedText';
 const SESSION_STORAGE_AREA = 'session';
 
-function toStringOrEmpty(value: unknown): string {
-  return typeof value === 'string' ? value : '';
+/** Only this file writes the key, so checking the shape is enough. */
+function isSelectedText(value: unknown): value is SelectedText {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'text' in value &&
+    typeof value.text === 'string' &&
+    'kind' in value &&
+    typeof value.kind === 'string' &&
+    'language' in value &&
+    (typeof value.language === 'string' || value.language === null)
+  );
 }
 
-/**
- * Store the latest highlighted text so any extension page can read it.
- * Does nothing if the text is the same as the one already saved.
- */
-export async function saveSelectedText(selectedText: string): Promise<void> {
-  const currentText = await getSelectedText();
-  if (selectedText === currentText) return;
+function toSelectedText(value: unknown): SelectedText {
+  return isSelectedText(value) ? value : EMPTY_SELECTED_TEXT;
+}
+
+/** Save the selection, unless the same text is already saved. */
+export async function saveSelectedText(
+  selectedText: SelectedText,
+): Promise<void> {
+  const currentSelectedText = await getSelectedText();
+  if (selectedText.text === currentSelectedText.text) return;
 
   await browser.storage.session.set({
     [SELECTED_TEXT_STORAGE_KEY]: selectedText,
   });
 }
 
-/** Read the latest highlighted text. Returns an empty string if none is saved. */
-export async function getSelectedText(): Promise<string> {
+/** Read the saved selection, or an empty one if nothing is saved. */
+export async function getSelectedText(): Promise<SelectedText> {
   const storedValues = await browser.storage.session.get(
     SELECTED_TEXT_STORAGE_KEY,
   );
-  return toStringOrEmpty(storedValues[SELECTED_TEXT_STORAGE_KEY]);
+  return toSelectedText(storedValues[SELECTED_TEXT_STORAGE_KEY]);
 }
 
-/** Call `onChange` whenever the selected text changes. Returns an unsubscribe function. */
+/** Call `onChange` when the saved selection changes; returns an unsubscribe function. */
 export function watchSelectedText(
-  onChange: (selectedText: string) => void,
+  onChange: (selectedText: SelectedText) => void,
 ): () => void {
   const handleStorageChange = (
     changes: Record<string, Browser.storage.StorageChange>,
@@ -40,7 +54,7 @@ export function watchSelectedText(
     const isSessionChange = areaName === SESSION_STORAGE_AREA;
     if (!isSessionChange || !selectedTextChange) return;
 
-    onChange(toStringOrEmpty(selectedTextChange.newValue));
+    onChange(toSelectedText(selectedTextChange.newValue));
   };
 
   browser.storage.onChanged.addListener(handleStorageChange);

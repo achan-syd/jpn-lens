@@ -10,6 +10,7 @@ const MODULE_INTERNALS = [
   '@/modules/*/storage/**',
   '@/modules/*/model/**',
   '@/modules/*/providers/**',
+  '@/modules/*/languages/**',
 ];
 
 const USE_PUBLIC_API = {
