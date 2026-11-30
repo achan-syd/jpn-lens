@@ -8,6 +8,9 @@ function toText(value: unknown): string {
 
 /** Store the latest highlighted text so any extension page can read it. */
 export async function saveSelectedText(selectedText: string): Promise<void> {
+  const currentText = await getSelectedText();
+  if (selectedText === currentText) return;
+
   await browser.storage.session.set({
     [SELECTED_TEXT_STORAGE_KEY]: selectedText,
   });

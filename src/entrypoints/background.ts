@@ -1,4 +1,5 @@
 import { saveSelectedText } from '@/modules/retrieval';
+import { isTextHighlightedMessage } from '@/shared/messages';
 
 const LENS_MENU_ITEM_ID = 'lens-it';
 
@@ -9,6 +10,12 @@ export default defineBackground(() => {
       title: 'Lens it',
       contexts: ['selection'],
     });
+  });
+
+  browser.runtime.onMessage.addListener((message: unknown) => {
+    if (isTextHighlightedMessage(message)) {
+      void saveSelectedText(message.text);
+    }
   });
 
   browser.contextMenus.onClicked.addListener((info, tab) => {
