@@ -1,5 +1,6 @@
 import type {Browser} from 'wxt/browser';
 import {saveSelectedText} from '@/modules/retrieval';
+import {isTextHighlightedMessage} from '@/shared/messages';
 
 const LENS_MENU_ITEM_ID = 'lens-it';
 const LENS_MENU_ITEM_TITLE = 'Lens it';
@@ -25,7 +26,14 @@ function handleMenuItemClick(
   void saveSelectedText(clickInfo.selectionText ?? '');
 }
 
+function handleRuntimeMessage(message: unknown): void {
+  if (isTextHighlightedMessage(message)) {
+    void saveSelectedText(message.text);
+  }
+}
+
 export default defineBackground(() => {
   browser.runtime.onInstalled.addListener(createLensMenuItem);
+  browser.runtime.onMessage.addListener(handleRuntimeMessage);
   browser.contextMenus.onClicked.addListener(handleMenuItemClick);
 });

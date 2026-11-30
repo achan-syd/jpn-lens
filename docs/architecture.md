@@ -4,7 +4,8 @@
 
 ```mermaid
 flowchart LR
-  A[Right-click<br/>Lens it] --> B[Background worker<br/>saves the selected text]
+  A[Content script<br/>watches highlights] -->|text-highlighted message| B[Background worker<br/>saves the selected text]
+  M[Right-click<br/>Lens it] --> B
   B --> C[(Session storage)]
   C --> D[Side panel<br/>shows the selected text]
 ```

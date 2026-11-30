@@ -7,8 +7,14 @@ function toStringOrEmpty(value: unknown): string {
   return typeof value === 'string' ? value : '';
 }
 
-/** Store the latest highlighted text so any extension page can read it. */
+/**
+ * Store the latest highlighted text so any extension page can read it.
+ * Does nothing if the text is the same as the one already saved.
+ */
 export async function saveSelectedText(selectedText: string): Promise<void> {
+  const currentText = await getSelectedText();
+  if (selectedText === currentText) return;
+
   await browser.storage.session.set({
     [SELECTED_TEXT_STORAGE_KEY]: selectedText,
   });
