@@ -17,6 +17,9 @@ web-ext.config.ts
 # Claude skills
 .claude/skills/
 
+# kuromoji dictionary (copied from node_modules on install)
+public/dict/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
