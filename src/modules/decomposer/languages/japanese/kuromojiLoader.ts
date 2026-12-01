@@ -1,8 +1,17 @@
-import {TokenizerBuilder, type LoaderConfig} from '@patdx/kuromoji';
+import {TokenizerBuilder} from '@patdx/kuromoji';
 import type {PublicPath} from 'wxt/browser';
+import type {JapaneseTokenizer} from './kuromojiRules';
 
 /** Where `pnpm copy-dict` puts the dictionary inside the extension. */
 const DICTIONARY_FOLDER = '/dict/';
+
+/** Build kuromoji's tokenizer from the dictionary bundled in the extension. */
+export function loadTokenizer(): Promise<JapaneseTokenizer> {
+  const builder = new TokenizerBuilder({
+    loader: {loadArrayBuffer: loadDictionaryFile},
+  });
+  return builder.build();
+}
 
 /** Read one gzipped dictionary file from the extension and unzip it. */
 async function loadDictionaryFile(fileName: string): Promise<ArrayBuffer> {
@@ -14,11 +23,4 @@ async function loadDictionaryFile(fileName: string): Promise<ArrayBuffer> {
 
   const unzipped = response.body.pipeThrough(new DecompressionStream('gzip'));
   return new Response(unzipped).arrayBuffer();
-}
-
-const bundledDictionary: LoaderConfig = {loadArrayBuffer: loadDictionaryFile};
-
-/** Build kuromoji's tokenizer from the dictionary bundled in the extension. */
-export function loadTokenizer() {
-  return new TokenizerBuilder({loader: bundledDictionary}).build();
 }

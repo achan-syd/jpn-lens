@@ -1,5 +1,5 @@
 import type {LanguageTextRules, SelectionSize} from '../../model/types';
-import {JAPANESE_SCRIPT} from './script';
+import {containsJapanese} from './scriptPattern';
 
 /** Spaces, line breaks and punctuation, which a single word never contains. */
 const PASSAGE_MARKERS = /[\s。、，．！？!?…]/u;
@@ -19,7 +19,7 @@ export class JapaneseTextRules implements LanguageTextRules {
   readonly language = 'ja';
 
   isWrittenIn(text: string): boolean {
-    return JAPANESE_SCRIPT.test(text);
+    return containsJapanese(text);
   }
 
   classify(text: string): SelectionSize {
