@@ -1,8 +1,5 @@
-import type {LanguageTextRules, SelectionSize} from '../model/types';
-
-/** Hiragana, katakana and kanji. */
-const JAPANESE_SCRIPT =
-  /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
+import type {LanguageTextRules, SelectionSize} from '../../model/types';
+import {JAPANESE_SCRIPT} from './script';
 
 /** Spaces, line breaks and punctuation, which a single word never contains. */
 const PASSAGE_MARKERS = /[\s。、，．！？!?…]/u;
