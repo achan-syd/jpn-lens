@@ -1,5 +1,5 @@
 export {classifySelection} from './model/classifySelection';
-export {JapaneseTextRules} from './languages/japanese/heuristicRules';
+export {loadJapaneseRules} from './languages/japanese/loadJapaneseRules';
 export type {
   LanguageTextRules,
   SelectionKind,
