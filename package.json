@@ -15,14 +15,16 @@
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "compile": "tsc --noEmit",
-    "postinstall": "wxt prepare",
+    "postinstall": "wxt prepare && pnpm copy-dict",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
-    "prepare": "husky"
+    "prepare": "husky",
+    "copy-dict": "mkdir -p public/dict && cp node_modules/@patdx/kuromoji/dict/*.dat.gz public/dict/"
   },
   "dependencies": {
+    "@patdx/kuromoji": "^1.0.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },

@@ -1,22 +1,19 @@
 import type {Browser} from 'wxt/browser';
-import {classifySelection, JapaneseTextRules} from '@/modules/decomposer';
+import {detectLanguage} from '@/modules/decomposer';
 import {saveSelectedText} from '@/modules/retrieval';
 import {isTextHighlightedMessage} from '@/shared/messages';
 
 const LENS_MENU_ITEM_ID = 'lens-it';
 const LENS_MENU_ITEM_TITLE = 'Lens it';
 
-const japaneseRules = new JapaneseTextRules();
-
-/** Classify the text and save it; text with no Japanese is ignored. */
+/** Save the text with its language; text in no supported language is ignored. */
 function handleSelectedText(rawText: string): void {
-  if (!japaneseRules.isWrittenIn(rawText)) return;
+  const text = rawText.trim();
+  const language = detectLanguage(text);
+  if (!language) return;
 
-  const kind = classifySelection(rawText, japaneseRules);
-  void saveSelectedText({
-    text: rawText.trim(),
-    kind,
-    language: japaneseRules.language,
+  saveSelectedText({text, language}).catch(error => {
+    console.warn('jpn-lens: could not save the selection', error);
   });
 }
 

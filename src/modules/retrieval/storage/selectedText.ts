@@ -11,8 +11,6 @@ function isSelectedText(value: unknown): value is SelectedText {
     value !== null &&
     'text' in value &&
     typeof value.text === 'string' &&
-    'kind' in value &&
-    typeof value.kind === 'string' &&
     'language' in value &&
     (typeof value.language === 'string' || value.language === null)
   );
