@@ -6,6 +6,26 @@ export type SelectionSize = 'word' | 'passage';
 /** How a selection should be handled. Works for any language. */
 export type SelectionKind = 'empty' | SelectionSize;
 
+/** Broad word types shared by all languages. */
+export type PartOfSpeech =
+  | 'noun'
+  | 'pronoun'
+  | 'verb'
+  | 'adjective'
+  | 'adverb'
+  | 'particle'
+  | 'auxiliary'
+  | 'number'
+  | 'punctuation'
+  | 'other';
+
+/** One word found in a selection. */
+export type Word = {
+  readonly text: string;
+  readonly dictionaryForm: string;
+  readonly partOfSpeech: PartOfSpeech;
+};
+
 /** The text rules of one language. Each language provides its own. */
 export interface LanguageTextRules {
   readonly language: LanguageID;
