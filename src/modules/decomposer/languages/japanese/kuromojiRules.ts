@@ -1,6 +1,5 @@
-import type {LanguageTextRules, SelectionSize, Word} from '../../model/types';
+import type {LanguageTextRules, Word} from '../../model/types';
 import {TAG, toPartOfSpeech, type Token} from './kuromojiTags';
-import {containsJapanese} from './scriptPattern';
 
 /** Anything that splits Japanese into tokens, like kuromoji's tokenizer. */
 export interface JapaneseTokenizer {
@@ -15,17 +14,7 @@ const UNKNOWN_DICTIONARY_FORM = '*';
 
 /** Splits text into dictionary words with kuromoji. */
 export class KuromojiJapaneseRules implements LanguageTextRules {
-  readonly language = 'ja';
-
   constructor(private readonly tokenizer: JapaneseTokenizer) {}
-
-  isWrittenIn(text: string): boolean {
-    return containsJapanese(text);
-  }
-
-  classify(text: string): SelectionSize {
-    return this.decompose(text).length === 1 ? 'word' : 'passage';
-  }
 
   /**
    * Split text into words, in order. Call hierarchy:

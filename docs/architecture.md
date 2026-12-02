@@ -4,11 +4,13 @@
 
 ```mermaid
 flowchart LR
-  A[Content script<br/>watches highlights] -->|text-highlighted message| B[Background worker<br/>classifies and saves the text]
+  A[Content script<br/>watches highlights] -->|text-highlighted message| B[Background worker<br/>detects the language and saves the text]
   M[Right-click<br/>Lens it] --> B
   B --> C[(Session storage)]
-  C --> D[Side panel<br/>shows the selected text]
+  C --> D[Side panel<br/>splits the text into words with kuromoji and shows them]
 ```
+
+The kuromoji dictionary (~17 MB) is copied into `public/dict/` on install and loaded once per open side panel.
 
 ## Layout
 
@@ -19,10 +21,14 @@ src/
 │   ├── content.ts
 │   └── sidepanel/
 ├── modules/                one folder per feature
-│   ├── decomposer/         classifies a selection: empty, word or passage
-│   │   ├── index.ts        public API
-│   │   ├── model/          types and the language-agnostic classifier
-│   │   └── languages/      per-language rules (japanese.ts)
+│   ├── decomposer/         splits a selection into words
+│   │   ├── index.ts        public API, no React
+│   │   ├── ui.ts           public API, React
+│   │   ├── model/          Word, PartOfSpeech and the rules interface
+│   │   ├── languages/      language detection and per-language rules
+│   │   │   └── japanese/   kuromoji loader, tags and rules
+│   │   ├── hooks/          useDecomposition
+│   │   └── components/     DecomposedText
 │   ├── retrieval/          the highlighted text: save, read, show
 │   │   ├── index.ts        public API, no React
 │   │   ├── ui.ts           public API, React
