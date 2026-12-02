@@ -35,4 +35,7 @@ export interface LanguageTextRules {
 
   /** Is this one word, or a longer passage? Gets trimmed, non-empty text. */
   classify(text: string): SelectionSize;
+
+  /** Split the text into its words, in order. */
+  decompose(text: string): Word[];
 }

@@ -1,30 +1,19 @@
-import type {IpadicFeatures} from '@patdx/kuromoji';
-import type {LanguageTextRules, SelectionSize} from '../../model/types';
+import type {LanguageTextRules, SelectionSize, Word} from '../../model/types';
+import {TAG, toPartOfSpeech, type Token} from './kuromojiTags';
 import {containsJapanese} from './scriptPattern';
-
-/** One piece of text kuromoji split out, with its part of speech. */
-type Token = IpadicFeatures;
 
 /** Anything that splits Japanese into tokens, like kuromoji's tokenizer. */
 export interface JapaneseTokenizer {
   tokenize(text: string): Token[];
 }
 
-/** kuromoji's part-of-speech tags, named in English. */
-const TAG = {
-  noun: '名詞',
-  prefix: '接頭詞',
-  auxiliary: '助動詞',
-  helper: '非自立',
-  suffix: '接尾',
-  teParticle: '接続助詞',
-  suruNoun: 'サ変接続',
-} as const;
-
 /** The verb する, "to do", which turns nouns like 勉強 into verbs. */
 const SURU_VERB = 'する';
 
-/** Classifies text by counting the dictionary words kuromoji finds in it. */
+/** kuromoji's placeholder when it doesn't know a word's dictionary form. */
+const UNKNOWN_DICTIONARY_FORM = '*';
+
+/** Splits text into dictionary words with kuromoji. */
 export class KuromojiJapaneseRules implements LanguageTextRules {
   readonly language = 'ja';
 
@@ -35,38 +24,132 @@ export class KuromojiJapaneseRules implements LanguageTextRules {
   }
 
   classify(text: string): SelectionSize {
+    return this.decompose(text).length === 1 ? 'word' : 'passage';
+  }
+
+  /**
+   * Split text into words, in order. Call hierarchy:
+   *
+   * ```
+   * decompose
+   * ├── groupTokensByWord
+   * │   └── startsNewWord
+   * │       └── joinsPreviousWord
+   * │           ├── followsPrefix
+   * │           ├── isGrammarEnding
+   * │           │   └── isHelper
+   * │           ├── isSuffix
+   * │           ├── formsSuruVerb
+   * │           └── formsCompoundNoun
+   * └── toWord
+   *     ├── findStemIndex (uses isGrammarEnding)
+   *     ├── toDictionaryForm
+   *     └── joinText
+   * ```
+   */
+  decompose(text: string): Word[] {
     const tokens = this.tokenizer.tokenize(text);
-    const wordStarts = tokens.filter((token, index) =>
-      startsNewWord(token, tokens[index - 1]),
-    );
-    return wordStarts.length === 1 ? 'word' : 'passage';
+    return groupTokensByWord(tokens).map(toWord);
   }
 }
 
+/** Group tokens into words, e.g. 食べ + まし + た → 食べました. */
+function groupTokensByWord(tokens: Token[]): Token[][] {
+  const groups: Token[][] = [];
+  tokens.forEach((token, index) => {
+    const currentGroup = groups.at(-1);
+    if (currentGroup && !startsNewWord(token, tokens[index - 1])) {
+      currentGroup.push(token);
+    } else {
+      groups.push([token]);
+    }
+  });
+  return groups;
+}
+
 /** Is this token the start of a new word? The first token always is. */
-function startsNewWord(token: Token, previous: Token | undefined): boolean {
-  return !previous || !joinsPreviousWord(token, previous);
+function startsNewWord(
+  token: Token,
+  previousToken: Token | undefined,
+): boolean {
+  return !previousToken || !joinsPreviousWord(token, previousToken);
 }
 
 /** Does this token attach to the word before it? */
-function joinsPreviousWord(token: Token, previous: Token): boolean {
+function joinsPreviousWord(token: Token, previousToken: Token): boolean {
   return (
-    previous.pos === TAG.prefix || // お + 茶
-    token.pos === TAG.auxiliary || // 食べ + ました
-    token.pos_detail_1 === TAG.helper || // して + いる
-    token.pos_detail_1 === TAG.suffix || // アメリカ + 人
-    token.pos_detail_1 === TAG.teParticle || // し + て
-    isSuruVerb(token, previous) || // 勉強 + する
-    isCompoundNoun(token, previous) // 日本 + 語
+    followsPrefix(previousToken) ||
+    isGrammarEnding(token) ||
+    isSuffix(token) ||
+    formsSuruVerb(token, previousToken) ||
+    formsCompoundNoun(token, previousToken)
   );
 }
 
-function isSuruVerb(token: Token, previous: Token): boolean {
+/** Does it come after a prefix, e.g. 茶 after お? */
+function followsPrefix(previousToken: Token): boolean {
+  return previousToken.pos === TAG.prefix;
+}
+
+/** Is it a grammar ending like ました, いる in している, or て? */
+function isGrammarEnding(token: Token): boolean {
   return (
-    token.basic_form === SURU_VERB && previous.pos_detail_1 === TAG.suruNoun
+    token.pos === TAG.auxiliaryVerb ||
+    isHelper(token) ||
+    token.pos_detail_1 === TAG.teParticle
   );
 }
 
-function isCompoundNoun(token: Token, previous: Token): boolean {
-  return token.pos === TAG.noun && previous.pos === TAG.noun;
+/** Is it a helper like いる in している or にくい in 読みにくい, not a noun like こと? */
+function isHelper(token: Token): boolean {
+  return token.pos_detail_1 === TAG.dependent && token.pos !== TAG.noun;
+}
+
+/** Is it a suffix, e.g. 人 in アメリカ人? */
+function isSuffix(token: Token): boolean {
+  return token.pos_detail_1 === TAG.suffixNoun;
+}
+
+/** Does it turn the noun before it into a verb, e.g. 勉強 + する? */
+function formsSuruVerb(token: Token, previousToken: Token): boolean {
+  return (
+    token.basic_form === SURU_VERB &&
+    previousToken.pos_detail_1 === TAG.suruNoun
+  );
+}
+
+/** Is it a noun joined to the noun before it, e.g. 日本 + 語? */
+function formsCompoundNoun(token: Token, previousToken: Token): boolean {
+  return token.pos === TAG.noun && previousToken.pos === TAG.noun;
+}
+
+/** Turn one word's tokens into a Word, e.g. 食べました → 食べる, verb. */
+function toWord(tokens: Token[]): Word {
+  const stemIndex = findStemIndex(tokens);
+  const stem = tokens[stemIndex];
+  if (!stem) throw new Error('A word needs at least one token');
+
+  const tokensBeforeStem = tokens.slice(0, stemIndex);
+  return {
+    text: joinText(tokens),
+    dictionaryForm: joinText(tokensBeforeStem) + toDictionaryForm(stem),
+    partOfSpeech: toPartOfSpeech(stem),
+  };
+}
+
+/** The last token that carries meaning, e.g. 食べ in 食べました. */
+function findStemIndex(tokens: Token[]): number {
+  const lastStemIndex = tokens.findLastIndex(token => !isGrammarEnding(token));
+  return Math.max(lastStemIndex, 0); // only endings, e.g. ます alone
+}
+
+/** kuromoji writes * for words missing from its dictionary. */
+function toDictionaryForm(token: Token): string {
+  const isUnknown = token.basic_form === UNKNOWN_DICTIONARY_FORM;
+  return isUnknown ? token.surface_form : token.basic_form;
+}
+
+/** The tokens' text as it appears on the page. */
+function joinText(tokens: Token[]): string {
+  return tokens.map(token => token.surface_form).join('');
 }
