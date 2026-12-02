@@ -1,38 +1,18 @@
 import type {Browser} from 'wxt/browser';
-import {
-  classifySelection,
-  loadJapaneseRules,
-  type LanguageTextRules,
-} from '@/modules/decomposer';
+import {detectLanguage} from '@/modules/decomposer';
 import {saveSelectedText} from '@/modules/retrieval';
 import {isTextHighlightedMessage} from '@/shared/messages';
 
 const LENS_MENU_ITEM_ID = 'lens-it';
 const LENS_MENU_ITEM_TITLE = 'Lens it';
 
-let japaneseRulesPromise: Promise<LanguageTextRules> | undefined;
-
-/** Load the dictionary on first use, then reuse it. */
-function getJapaneseRules(): Promise<LanguageTextRules> {
-  japaneseRulesPromise ??= loadJapaneseRules();
-  return japaneseRulesPromise;
-}
-
-/** Save the text with its classification; text with no Japanese is ignored. */
-async function saveClassifiedText(rawText: string): Promise<void> {
-  const japaneseRules = await getJapaneseRules();
-  if (!japaneseRules.isWrittenIn(rawText)) return;
-
-  const kind = classifySelection(rawText, japaneseRules);
-  await saveSelectedText({
-    text: rawText.trim(),
-    kind,
-    language: japaneseRules.language,
-  });
-}
-
+/** Save the text with its language; text in no supported language is ignored. */
 function handleSelectedText(rawText: string): void {
-  saveClassifiedText(rawText).catch(error => {
+  const text = rawText.trim();
+  const language = detectLanguage(text);
+  if (!language) return;
+
+  saveSelectedText({text, language}).catch(error => {
     console.warn('jpn-lens: could not save the selection', error);
   });
 }

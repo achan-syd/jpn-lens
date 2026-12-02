@@ -5,7 +5,7 @@ const EMPTY_STATE_HINT =
 
 export default function App() {
   const selectedText = useSelectedText();
-  const hasSelectedText = selectedText.kind !== 'empty';
+  const hasSelectedText = selectedText.text !== '';
 
   return (
     <main className="min-h-screen bg-surface p-4 font-sans text-text">
