@@ -1,3 +1,26 @@
+/**
+ * @file Splits Japanese text into words using kuromoji's tokens.
+ *
+ * Call hierarchy:
+ *
+ * ```
+ * decompose
+ * ├── groupTokensByWord
+ * │   └── startsNewWord
+ * │       └── joinsPreviousWord
+ * │           ├── followsPrefix
+ * │           ├── isGrammarEnding
+ * │           │   └── isHelper
+ * │           ├── isSuffix
+ * │           ├── formsSuruVerb
+ * │           └── formsCompoundNoun
+ * └── toWord
+ *     ├── findStemIndex (uses isGrammarEnding)
+ *     ├── toDictionaryForm
+ *     └── joinText
+ * ```
+ */
+
 import type {LanguageTextRules, Word} from '../../model/types';
 import {TAG, toPartOfSpeech, type Token} from './kuromojiTags';
 
@@ -16,26 +39,7 @@ const UNKNOWN_DICTIONARY_FORM = '*';
 export class KuromojiJapaneseRules implements LanguageTextRules {
   constructor(private readonly tokenizer: JapaneseTokenizer) {}
 
-  /**
-   * Split text into words, in order. Call hierarchy:
-   *
-   * ```
-   * decompose
-   * ├── groupTokensByWord
-   * │   └── startsNewWord
-   * │       └── joinsPreviousWord
-   * │           ├── followsPrefix
-   * │           ├── isGrammarEnding
-   * │           │   └── isHelper
-   * │           ├── isSuffix
-   * │           ├── formsSuruVerb
-   * │           └── formsCompoundNoun
-   * └── toWord
-   *     ├── findStemIndex (uses isGrammarEnding)
-   *     ├── toDictionaryForm
-   *     └── joinText
-   * ```
-   */
+  /** Split text into words, in order. */
   decompose(text: string): Word[] {
     const tokens = this.tokenizer.tokenize(text);
     return groupTokensByWord(tokens).map(toWord);
