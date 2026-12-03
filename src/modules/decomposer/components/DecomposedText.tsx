@@ -5,12 +5,12 @@ type DecomposedTextProperties = {
   words: Word[];
 };
 
-/** The selection as it appeared on the page, with readings above kanji. */
+/** Text with readings above kanji; sized by its parent's font size. */
 export function DecomposedText({words}: DecomposedTextProperties) {
   const parts = words.flatMap(word => word.parts);
 
   return (
-    <p className="selection-card">
+    <p className="leading-readings">
       {parts.map((part, index) =>
         part.reading === null ? (
           <span key={index}>{part.text}</span>
