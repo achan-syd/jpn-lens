@@ -12,4 +12,14 @@
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-card: 0.75rem;
+
+  /* Highlighted text, and the reading shown above kanji. */
+  --text-selection: 1.375rem;
+  --text-selection--line-height: 2.75;
+  --text-reading: 0.5em;
+}
+
+/* The card that shows the highlighted text. */
+@utility selection-card {
+  @apply rounded-card border border-border bg-surface-muted p-4 text-selection;
 }
