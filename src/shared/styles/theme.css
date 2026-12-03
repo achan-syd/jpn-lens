@@ -15,8 +15,13 @@
 
   /* Highlighted text, and the reading shown above kanji. */
   --text-selection: 1.375rem;
-  --text-selection--line-height: 2.75;
+  --text-selection--line-height: 1.9;
   --text-reading: 0.5em;
+}
+
+/* Gap between the kanji and the reading above it. */
+:root {
+  --reading-gap: 0.15rem;
 }
 
 /* The card that shows the highlighted text. */
@@ -39,7 +44,7 @@
 @utility kanji-reading {
   @apply text-muted;
   position: absolute;
-  bottom: 100%;
+  bottom: calc(100% + var(--reading-gap));
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
