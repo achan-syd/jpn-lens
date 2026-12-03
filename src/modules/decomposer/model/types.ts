@@ -15,6 +15,8 @@ export type PartOfSpeech =
 export type Word = {
   readonly text: string;
   readonly dictionaryForm: string;
+  /** How it's pronounced, e.g. たべました; null when the text already shows it. */
+  readonly reading: string | null;
   readonly partOfSpeech: PartOfSpeech;
 };
 
