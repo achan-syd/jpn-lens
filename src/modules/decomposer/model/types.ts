@@ -11,12 +11,17 @@ export type PartOfSpeech =
   | 'punctuation'
   | 'other';
 
+/** A piece of a word and its reading, e.g. 報告 → ほうこく; null for kana like する. */
+export type ReadingPair = {
+  readonly text: string;
+  readonly reading: string | null;
+};
+
 /** One word found in a selection. */
 export type Word = {
   readonly text: string;
   readonly dictionaryForm: string;
-  /** How it's pronounced, e.g. たべました; null when the text already shows it. */
-  readonly reading: string | null;
+  readonly parts: readonly ReadingPair[];
   readonly partOfSpeech: PartOfSpeech;
 };
 

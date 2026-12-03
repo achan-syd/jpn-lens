@@ -16,13 +16,13 @@ export default function App() {
   );
 }
 
-type SelectionProps = {
+type SelectionProperties = {
   text: string;
   words: Word[];
 };
 
 /** The hint, the plain text while the dictionary loads, or the words. */
-function Selection({text, words}: SelectionProps) {
+function Selection({text, words}: SelectionProperties) {
   if (text === '') return <p className="text-muted">{EMPTY_STATE_HINT}</p>;
   if (words.length === 0) return <SelectedTextCard selectedText={text} />;
   return <DecomposedText words={words} />;

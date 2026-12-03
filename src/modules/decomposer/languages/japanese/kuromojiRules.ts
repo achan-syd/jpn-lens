@@ -16,16 +16,17 @@
  * │           └── formsCompoundNoun
  * └── toWord
  *     ├── findStemIndex (uses isGrammarEnding)
- *     ├── toReading
- *     │   └── toTokenReading
+ *     ├── joinText
  *     ├── toDictionaryForm
- *     └── joinText
+ *     ├── joinReading
+ *     │   └── toTokenReading
+ *     └── addFurigana (readings.ts)
  * ```
  */
 
 import type {LanguageTextRules, Word} from '../../model/types';
 import {TAG, toPartOfSpeech, type Token} from './kuromojiTags';
-import {containsKanji, toHiragana} from './scriptPattern';
+import {addFurigana} from './readings';
 
 /** Anything that splits Japanese into tokens, like kuromoji's tokenizer. */
 export interface JapaneseTokenizer {
@@ -125,26 +126,14 @@ function toWord(tokens: Token[]): Word {
   const stem = tokens[stemIndex];
   if (!stem) throw new Error('A word needs at least one token');
 
+  const text = joinText(tokens);
   const tokensBeforeStem = tokens.slice(0, stemIndex);
   return {
-    text: joinText(tokens),
+    text,
     dictionaryForm: joinText(tokensBeforeStem) + toDictionaryForm(stem),
-    reading: toReading(tokens),
+    parts: addFurigana(text, joinReading(tokens)),
     partOfSpeech: toPartOfSpeech(stem),
   };
-}
-
-/** The reading in hiragana if the word has kanji, e.g. 食べました → たべました. */
-function toReading(tokens: Token[]): string | null {
-  if (!containsKanji(joinText(tokens))) return null;
-  return toHiragana(tokens.map(toTokenReading).join(''));
-}
-
-/** kuromoji's katakana reading, or the text itself for unknown words. */
-function toTokenReading(token: Token): string {
-  const {reading} = token;
-  const isKnown = reading !== undefined && reading !== KUROMOJI_PLACEHOLDER;
-  return isKnown ? reading : token.surface_form;
 }
 
 /** The last token that carries meaning, e.g. 食べ in 食べました. */
@@ -153,13 +142,25 @@ function findStemIndex(tokens: Token[]): number {
   return Math.max(lastStemIndex, 0); // only endings, e.g. ます alone
 }
 
+/** The tokens' text as it appears on the page. */
+function joinText(tokens: Token[]): string {
+  return tokens.map(token => token.surface_form).join('');
+}
+
 /** kuromoji writes * for words missing from its dictionary. */
 function toDictionaryForm(token: Token): string {
   const isUnknown = token.basic_form === KUROMOJI_PLACEHOLDER;
   return isUnknown ? token.surface_form : token.basic_form;
 }
 
-/** The tokens' text as it appears on the page. */
-function joinText(tokens: Token[]): string {
-  return tokens.map(token => token.surface_form).join('');
+/** The tokens' reading in katakana, as kuromoji gives it. */
+function joinReading(tokens: Token[]): string {
+  return tokens.map(toTokenReading).join('');
+}
+
+/** kuromoji's katakana reading, or the text itself for unknown words. */
+function toTokenReading(token: Token): string {
+  const {reading} = token;
+  const isKnown = reading !== undefined && reading !== KUROMOJI_PLACEHOLDER;
+  return isKnown ? reading : token.surface_form;
 }

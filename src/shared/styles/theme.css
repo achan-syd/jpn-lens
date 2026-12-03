@@ -23,3 +23,26 @@
 @utility selection-card {
   @apply rounded-card border border-border bg-surface-muted p-4 text-selection;
 }
+
+/* Kanji with a reading above; a long reading pads the sides, never spreads the kanji. */
+@utility reading-pair {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  --reading-width: calc(var(--reading-length) * var(--text-reading));
+  --kanji-width: calc(var(--kanji-length) * 1em);
+  --overflow: max(0em, var(--reading-width) - var(--kanji-width));
+  padding-inline: calc(var(--overflow) / 2);
+}
+
+/* The reading, always the same size, centered over the kanji. */
+@utility kanji-reading {
+  @apply text-muted;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 1.2;
+  font-size: var(--text-reading);
+}
