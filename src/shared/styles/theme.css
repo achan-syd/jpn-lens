@@ -12,4 +12,44 @@
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-card: 0.75rem;
+
+  /* Highlighted text size. */
+  --text-selection: 1.375rem;
+
+  /* Text with readings: all relative, so it scales with the font size. */
+  --text-reading: 0.5em;
+  --leading-readings: 1.9;
+}
+
+/* Gap between the kanji and its reading, relative to the reading size. */
+:root {
+  --reading-gap: 0.2em;
+}
+
+/* The card that shows the highlighted text. */
+@utility selection-card {
+  @apply rounded-card border border-border bg-surface-muted p-4 text-selection leading-readings;
+}
+
+/* Kanji with a reading above; a long reading pads the sides, never spreads the kanji. */
+@utility reading-pair {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  --reading-width: calc(var(--reading-length) * var(--text-reading));
+  --kanji-width: calc(var(--kanji-length) * 1em);
+  --overflow: max(0em, var(--reading-width) - var(--kanji-width));
+  padding-inline: calc(var(--overflow) / 2);
+}
+
+/* The reading, always the same size, centered over the kanji. */
+@utility kanji-reading {
+  @apply text-muted;
+  position: absolute;
+  bottom: calc(100% + var(--reading-gap));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 1.2;
+  font-size: var(--text-reading);
 }

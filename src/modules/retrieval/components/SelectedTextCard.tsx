@@ -1,11 +1,7 @@
-type SelectedTextCardProps = {
+type SelectedTextCardProperties = {
   selectedText: string;
 };
 
-export function SelectedTextCard({selectedText}: SelectedTextCardProps) {
-  return (
-    <p className="mt-4 rounded-card border border-border bg-surface-muted p-4 text-lg leading-relaxed">
-      {selectedText}
-    </p>
-  );
+export function SelectedTextCard({selectedText}: SelectedTextCardProperties) {
+  return <p className="selection-card">{selectedText}</p>;
 }
