@@ -4,7 +4,7 @@ A Chrome extension for Japanese learning. Highlight Japanese text on a page and 
 
 ## Setup
 
-Requires [Homebrew](https://brew.sh), [just](https://github.com/casey/just) and Chrome. `just setup` installs Node, pnpm and jq if missing.
+Requires [Homebrew](https://brew.sh), [just](https://github.com/casey/just) and Chrome. `just setup` installs Node and pnpm if missing.
 
 ```sh
 just setup     # installs tools, dependencies, git hooks and JMdict
