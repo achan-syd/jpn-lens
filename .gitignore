@@ -20,6 +20,9 @@ web-ext.config.ts
 # kuromoji dictionary (copied from node_modules on install)
 public/dict/
 
+# JMdict (downloaded by `just jmdict`)
+data/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
