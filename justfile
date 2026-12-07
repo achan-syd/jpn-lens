@@ -2,9 +2,21 @@
 default:
     @just --list
 
+# Set up everything needed for development
+setup: && install jmdict
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for tool in node pnpm; do
+        command -v "$tool" >/dev/null || brew install "$tool"
+    done
+
 # Install dependencies
 install:
     pnpm install
+
+# Download the English JMdict, if missing or outdated
+jmdict:
+    pnpm jmdict
 
 # Run in dev mode with hot reload
 dev:

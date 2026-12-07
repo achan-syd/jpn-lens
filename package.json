@@ -21,6 +21,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
     "prepare": "husky",
+    "jmdict": "bash scripts/download-jmdict.sh",
     "copy-dict": "mkdir -p public/dict && cp node_modules/@patdx/kuromoji/dict/*.dat.gz public/dict/"
   },
   "dependencies": {
