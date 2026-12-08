@@ -6,6 +6,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   srcDir: 'src',
   modules: ['@wxt-dev/module-react'],
+  // Keep the dev Chrome profile, so downloaded models survive restarts
+  webExt: {
+    chromiumArgs: ['--user-data-dir=./.wxt/chrome-data'],
+  },
   hooks: {
     // Fetch JMdict before public/ is copied
     'build:before': () => {

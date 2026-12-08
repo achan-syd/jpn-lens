@@ -7,7 +7,7 @@ flowchart LR
   A[Content script<br/>watches highlights] -->|text-highlighted message| B[Background worker<br/>detects the language and saves the text]
   M[Right-click<br/>Lens it] --> B
   B --> C[(Session storage)]
-  C --> D[Side panel<br/>splits the text into words with kuromoji and shows them]
+  C --> D[Side panel<br/>splits the text into words with kuromoji, shows them, and translates the rebuilt text]
 ```
 
 The kuromoji dictionary (~17 MB) is copied into `public/dict/` on install and loaded once per open side panel.
@@ -24,7 +24,7 @@ src/
 │   ├── decomposer/         splits a selection into words
 │   │   ├── index.ts        public API, no React
 │   │   ├── ui.ts           public API, React
-│   │   ├── model/          Word, PartOfSpeech and the rules interface
+│   │   ├── model/          Word types, the rules interface and recompose
 │   │   ├── languages/      language detection and per-language rules
 │   │   │   └── japanese/   kuromoji loader, tags and rules
 │   │   ├── hooks/          useDecomposition
@@ -36,11 +36,12 @@ src/
 │   │   ├── storage/        saves and reads the selection
 │   │   ├── hooks/          state and logic for the UI
 │   │   └── components/     rendering only
-│   └── translation/        placeholders for now
-│       ├── model/          types and interfaces
-│       ├── providers/      adapters for external APIs
-│       ├── hooks/
-│       └── components/
+│   └── translation/        Japanese to English
+│       ├── ui.ts           public API, React
+│       ├── model/          the Translation type
+│       ├── providers/      Chrome's built-in translator
+│       ├── hooks/          useTranslation
+│       └── components/     TranslationCard
 └── shared/                 used by 2+ modules
     ├── styles/
     │   └── theme.css       Tailwind import and design tokens

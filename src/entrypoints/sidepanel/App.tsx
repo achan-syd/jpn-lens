@@ -1,6 +1,7 @@
 import {DecomposedText, useDecomposition} from '@/modules/decomposer/ui';
 import type {Word} from '@/modules/decomposer';
 import {SelectedTextCard, useSelectedText} from '@/modules/retrieval/ui';
+import {TranslationCard, useTranslation} from '@/modules/translation/ui';
 
 const EMPTY_STATE_HINT =
   'Highlight text on a page, right-click, and choose “Lens it”.';
@@ -8,10 +9,12 @@ const EMPTY_STATE_HINT =
 export default function App() {
   const selectedText = useSelectedText();
   const words = useDecomposition(selectedText.text);
+  const translation = useTranslation(words, selectedText.language);
 
   return (
     <main className="min-h-screen bg-surface p-4 font-sans text-text">
       <Selection text={selectedText.text} words={words} />
+      <TranslationCard translation={translation} />
     </main>
   );
 }
