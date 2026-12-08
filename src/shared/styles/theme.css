@@ -26,9 +26,14 @@
   --reading-gap: 0.2em;
 }
 
-/* The card that shows the highlighted text. */
+/* The card that shows the highlighted text and its translation. */
 @utility selection-card {
   @apply rounded-card border border-border bg-surface-muted p-4 text-selection leading-readings;
+}
+
+/* The translation, divided from the text above it. */
+@utility translated-text {
+  @apply mt-3 border-t border-border pt-3 text-base leading-normal;
 }
 
 /* Kanji with a reading above; a long reading pads the sides, never spreads the kanji. */
