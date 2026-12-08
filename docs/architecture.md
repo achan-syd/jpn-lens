@@ -36,6 +36,9 @@ src/
 │   │   ├── storage/        saves and reads the selection
 │   │   ├── hooks/          state and logic for the UI
 │   │   └── components/     rendering only
+│   ├── dictionary/         word meanings from JMdict
+│   │   ├── index.ts        public API, no React
+│   │   └── model/          DictionaryEntry and Sense
 │   └── translation/        Japanese to English
 │       ├── ui.ts           public API, React
 │       ├── model/          the Translation type

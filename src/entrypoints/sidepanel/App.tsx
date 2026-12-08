@@ -17,7 +17,7 @@ export default function App() {
   const translation = useTranslation(words, selectedText.language);
 
   return (
-    <main className="min-h-screen bg-surface p-4 font-sans text-text">
+    <main className="flex min-h-screen flex-col gap-4 bg-surface p-4 font-sans text-text">
       {selectedText.text === '' ? (
         <p className="text-muted">{EMPTY_STATE_HINT}</p>
       ) : (
@@ -26,6 +26,7 @@ export default function App() {
           translatedText={<TranslatedText translation={translation} />}
         />
       )}
+      <div className="flex-1 rounded-card border border-border p-4" />
     </main>
   );
 }
