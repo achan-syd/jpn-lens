@@ -41,7 +41,7 @@ src/
 │       ├── model/          the Translation type
 │       ├── providers/      Chrome's built-in translator
 │       ├── hooks/          useTranslation
-│       └── components/     TranslationCard
+│       └── components/     TranslationCard, TranslatedText
 └── shared/                 used by 2+ modules
     ├── styles/
     │   └── theme.css       Tailwind import and design tokens

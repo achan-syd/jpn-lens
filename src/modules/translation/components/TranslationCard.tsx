@@ -1,19 +1,19 @@
-import type {Translation} from '../model/types';
+import type {ReactNode} from 'react';
 
 type TranslationCardProperties = {
-  translation: Translation;
+  selectedText: ReactNode;
+  translatedText: ReactNode;
 };
 
-/** The translation, or why there isn't one yet. */
-export function TranslationCard({translation}: TranslationCardProperties) {
-  switch (translation.status) {
-    case 'idle':
-      return null;
-    case 'loading':
-      return <p className="text-muted">Translating…</p>;
-    case 'error':
-      return <p className="text-muted">{translation.message}</p>;
-    case 'done':
-      return <p>{translation.text}</p>;
-  }
+/** One card: the selection, with its translation below. */
+export function TranslationCard({
+  selectedText,
+  translatedText,
+}: TranslationCardProperties) {
+  return (
+    <div className="selection-card">
+      {selectedText}
+      {translatedText}
+    </div>
+  );
 }

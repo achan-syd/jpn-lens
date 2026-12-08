@@ -1,7 +1,12 @@
 import {DecomposedText, useDecomposition} from '@/modules/decomposer/ui';
 import type {Word} from '@/modules/decomposer';
-import {SelectedTextCard, useSelectedText} from '@/modules/retrieval/ui';
-import {TranslationCard, useTranslation} from '@/modules/translation/ui';
+import {PlainSelectedText, useSelectedText} from '@/modules/retrieval/ui';
+import {
+  TranslatedText,
+  TranslationCard,
+  useTranslation,
+} from '@/modules/translation/ui';
+import type {ReactNode} from 'react';
 
 const EMPTY_STATE_HINT =
   'Highlight text on a page, right-click, and choose “Lens it”.';
@@ -13,24 +18,20 @@ export default function App() {
 
   return (
     <main className="min-h-screen bg-surface p-4 font-sans text-text">
-      <Selection text={selectedText.text} words={words} />
-      <TranslationCard translation={translation} />
+      {selectedText.text === '' ? (
+        <p className="text-muted">{EMPTY_STATE_HINT}</p>
+      ) : (
+        <TranslationCard
+          selectedText={toSelectionElement(selectedText.text, words)}
+          translatedText={<TranslatedText translation={translation} />}
+        />
+      )}
     </main>
   );
 }
 
-type SelectionProperties = {
-  text: string;
-  words: Word[];
-};
-
-/** The hint, the plain text while the dictionary loads, or the words. */
-function Selection({text, words}: SelectionProperties) {
-  if (text === '') return <p className="text-muted">{EMPTY_STATE_HINT}</p>;
-  if (words.length === 0) return <SelectedTextCard selectedText={text} />;
-  return (
-    <div className="selection-card">
-      <DecomposedText words={words} />
-    </div>
-  );
+/** The plain text while the dictionary loads, then the words. */
+function toSelectionElement(text: string, words: Word[]): ReactNode {
+  if (words.length === 0) return <PlainSelectedText selectedText={text} />;
+  return <DecomposedText words={words} />;
 }
