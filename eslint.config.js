@@ -11,6 +11,7 @@ const MODULE_INTERNALS = [
   '@/modules/*/model/**',
   '@/modules/*/providers/**',
   '@/modules/*/languages/**',
+  '@/modules/*/search/**',
 ];
 
 const USE_PUBLIC_API = {

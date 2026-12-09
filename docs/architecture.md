@@ -38,7 +38,10 @@ src/
 │   │   └── components/     rendering only
 │   ├── dictionary/         word meanings from JMdict
 │   │   ├── index.ts        public API, no React
-│   │   └── model/          DictionaryEntry and Sense
+│   │   ├── lookUpWords.ts  words in, entries out
+│   │   ├── model/          DictionaryEntry and Sense
+│   │   ├── providers/      loads the bundled JMdict
+│   │   └── search/         what to search for, and the search itself
 │   └── translation/        Japanese to English
 │       ├── ui.ts           public API, React
 │       ├── model/          the Translation type

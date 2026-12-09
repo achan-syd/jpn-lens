@@ -1,4 +1,5 @@
 export {detectLanguage} from './languages/detectLanguage';
+export {containsKanji} from './languages/japanese/characters';
 export {recompose} from './model/recompose';
 export type {
   LanguageTextRules,
