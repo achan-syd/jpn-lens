@@ -58,3 +58,26 @@
   line-height: 1.2;
   font-size: var(--text-reading);
 }
+
+/* The card that lists dictionary terms; fills the rest of the page. */
+@utility terms-card {
+  @apply mt-3 flex-1 rounded-card border border-border bg-surface p-4;
+}
+
+@utility terms-title {
+  @apply mb-2 text-sm font-semibold text-muted;
+}
+
+/* One term: the word with its reading, meaning below. */
+@utility term-row {
+  @apply border-t border-border py-2 first:border-t-0;
+}
+
+/* Smaller than the selection; readings scale with it. */
+@utility term-word {
+  @apply text-lg;
+}
+
+@utility term-meaning {
+  @apply text-base;
+}
