@@ -6,26 +6,36 @@ type HighlightScheme = 'none' | 'byPosition' | 'byPartOfSpeech';
 /** Internal setting: how HighlightedText colors its words. */
 const HIGHLIGHT_SCHEME: HighlightScheme = 'byPartOfSpeech';
 
-const HUE_STEP = 47;
+const NO_HIGHLIGHT = '';
 
-const GREY = 'hsl(0 0% 85%)';
-
-const PART_OF_SPEECH_COLORS: Record<PartOfSpeech, string | null> = {
-  noun: toPaleColor(210), // blue
-  pronoun: toPaleColor(180), // cyan
-  verb: toPaleColor(130), // green
-  adjective: toPaleColor(35), // orange
-  adverb: toPaleColor(280), // purple
-  adnominal: toPaleColor(160), // teal
-  conjunction: toPaleColor(15), // red
-  interjection: toPaleColor(300), // magenta
-  prefix: toPaleColor(90), // lime
-  particle: toPaleColor(340), // pink
-  auxiliary: toPaleColor(60), // yellow
-  number: toPaleColor(250), // indigo
-  punctuation: GREY, // grey
-  other: null, // none
+/** Full class names, so Tailwind can find them. */
+const PART_OF_SPEECH_CLASSES: Record<PartOfSpeech, string> = {
+  noun: 'bg-blue-200',
+  pronoun: 'bg-cyan-200',
+  verb: 'bg-green-200',
+  adjective: 'bg-orange-200',
+  adverb: 'bg-purple-200',
+  adnominal: 'bg-teal-200',
+  conjunction: 'bg-red-200',
+  interjection: 'bg-fuchsia-200',
+  prefix: 'bg-lime-200',
+  particle: 'bg-pink-200',
+  auxiliary: 'bg-yellow-200',
+  number: 'bg-indigo-200',
+  punctuation: 'bg-gray-200',
+  other: NO_HIGHLIGHT,
 };
+
+const POSITION_CLASSES = [
+  'bg-red-200',
+  'bg-orange-200',
+  'bg-yellow-200',
+  'bg-green-200',
+  'bg-teal-200',
+  'bg-blue-200',
+  'bg-purple-200',
+  'bg-pink-200',
+];
 
 type HighlightedTextProperties = {
   words: Word[];
@@ -38,8 +48,7 @@ export function HighlightedText({words}: HighlightedTextProperties) {
       {words.map((word, index) => (
         <span
           key={index}
-          className="rounded-sm"
-          style={{backgroundColor: toHighlightColor(word, index)}}
+          className={`rounded-sm ${toHighlightClass(word, index)}`}
         >
           <ReadingParts parts={word.parts} />
         </span>
@@ -48,18 +57,14 @@ export function HighlightedText({words}: HighlightedTextProperties) {
   );
 }
 
-/** The highlight color of a word, or undefined for none. */
-function toHighlightColor(word: Word, index: number): string | undefined {
+/** The background class of a word. */
+function toHighlightClass(word: Word, index: number): string {
   switch (HIGHLIGHT_SCHEME) {
     case 'none':
-      return undefined;
+      return NO_HIGHLIGHT;
     case 'byPosition':
-      return toPaleColor(index * HUE_STEP);
+      return POSITION_CLASSES[index % POSITION_CLASSES.length] ?? NO_HIGHLIGHT;
     case 'byPartOfSpeech':
-      return PART_OF_SPEECH_COLORS[word.partOfSpeech] ?? undefined;
+      return PART_OF_SPEECH_CLASSES[word.partOfSpeech];
   }
-}
-
-function toPaleColor(hue: number): string {
-  return `hsl(${hue % 360} 80% 85%)`;
 }

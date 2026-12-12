@@ -1,12 +1,16 @@
 import type {CSSProperties} from 'react';
 import type {ReadingPair} from '@/services/decomposers';
 
+type ReadingTextProperties = {
+  parts: readonly ReadingPair[];
+};
+
 type ReadingPartsProperties = {
   parts: readonly ReadingPair[];
 };
 
 /** Text with readings above kanji; sized by its parent's font size. */
-export function ReadingText({parts}: ReadingPartsProperties) {
+export function ReadingText({parts}: ReadingTextProperties) {
   return (
     <p className="leading-readings">
       <ReadingParts parts={parts} />
