@@ -70,7 +70,7 @@
 
 /* One term: the word with its reading, meaning below. */
 @utility term-row {
-  @apply border-t border-border py-2 first:border-t-0;
+  @apply border-t border-border pt-4 pb-3 first:border-t-0 first:pt-2;
 }
 
 /* Smaller than the selection; readings scale with it. */
