@@ -5,18 +5,27 @@ type ReadingTextProperties = {
   parts: readonly ReadingPair[];
 };
 
+type ReadingPartsProperties = {
+  parts: readonly ReadingPair[];
+};
+
 /** Text with readings above kanji; sized by its parent's font size. */
 export function ReadingText({parts}: ReadingTextProperties) {
   return (
     <p className="leading-readings">
-      {parts.map((part, index) =>
-        part.reading === null ? (
-          <span key={index}>{part.text}</span>
-        ) : (
-          <ReadingPair key={index} text={part.text} reading={part.reading} />
-        ),
-      )}
+      <ReadingParts parts={parts} />
     </p>
+  );
+}
+
+/** The parts with readings, inline so a parent can wrap them. */
+export function ReadingParts({parts}: ReadingPartsProperties) {
+  return parts.map((part, index) =>
+    part.reading === null ? (
+      <span key={index}>{part.text}</span>
+    ) : (
+      <ReadingPair key={index} text={part.text} reading={part.reading} />
+    ),
   );
 }
 

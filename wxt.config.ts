@@ -1,6 +1,7 @@
 import {execSync} from 'node:child_process';
 import {defineConfig} from 'wxt';
 import tailwindcss from '@tailwindcss/vite';
+import {getFeatures} from './src/config/features';
 
 // See https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
 export default defineConfig({
@@ -20,7 +21,13 @@ export default defineConfig({
     name: 'jpn-lens',
     permissions: ['contextMenus', 'sidePanel', 'storage'],
   },
-  vite: () => ({
+  vite: ({mode}) => ({
     plugins: [tailwindcss()],
+    // Turn each feature into a constant, so the build drops what is off
+    define: {
+      __HIGHLIGHT_DECOMPOSITION__: JSON.stringify(
+        getFeatures(mode).highlightDecomposition,
+      ),
+    },
   }),
 });

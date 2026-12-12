@@ -1,10 +1,15 @@
 /** Broad word types shared by all languages. */
 export type PartOfSpeech =
   | 'noun'
+  | 'properNoun'
   | 'pronoun'
   | 'verb'
   | 'adjective'
   | 'adverb'
+  | 'adnominal'
+  | 'conjunction'
+  | 'interjection'
+  | 'prefix'
   | 'particle'
   | 'auxiliary'
   | 'number'
