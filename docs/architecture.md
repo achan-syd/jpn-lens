@@ -31,6 +31,11 @@ src/
 │   │   ├── model/          Word, PartOfSpeech and the rules interface
 │   │   └── languages/      language detection and per-language rules
 │   │       └── japanese/   kuromoji loader, tags and rules
+│   ├── dictionary-search/  JMdict, loaded when the side panel starts
+│   │   ├── index.ts
+│   │   ├── model/          DictionaryEntry, the shape every language shares
+│   │   └── languages/      per-language dictionaries
+│   │       └── japanese/   model/ has JapaneseEntry; providers/jmdict loads JMdict
 │   ├── retrieval/          the highlighted text: save, read, watch
 │   │   ├── index.ts
 │   │   ├── model/          the SelectedText type

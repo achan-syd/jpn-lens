@@ -1,0 +1,52 @@
+import type {JapaneseEntry} from '../../model/types';
+import type {JmdictWord} from './jmdictTypes';
+import {loadDictionary} from './loadDictionary';
+
+const ALL_KANJI = '*';
+
+/** The JMdict entry for a word, or null; prefers a common entry. */
+export async function lookupWord(word: string): Promise<JapaneseEntry | null> {
+  const {words} = await loadDictionary();
+  // All entries with this word as a kanji or kana spelling
+  const candidates = words.filter(candidate => isSpelledAs(candidate, word));
+  // Several can match (e.g. する), so take a common one first
+  const entry = candidates.find(isCommon) ?? candidates[0];
+  return entry === undefined ? null : toEntry(entry, word);
+}
+
+function isSpelledAs(entry: JmdictWord, word: string): boolean {
+  return toSpellings(entry).some(spelling => spelling.text === word);
+}
+
+function isCommon(entry: JmdictWord): boolean {
+  return toSpellings(entry).some(spelling => spelling.common);
+}
+
+function toSpellings(entry: JmdictWord) {
+  return [...entry.kanji, ...entry.kana];
+}
+
+function toEntry(entry: JmdictWord, word: string): JapaneseEntry {
+  const reading = findReading(entry, word);
+  return {
+    id: entry.id,
+    term: word,
+    reading: reading === word ? null : reading,
+    senses: entry.sense.map(sense => ({
+      meanings: sense.gloss.map(gloss => gloss.text),
+      partsOfSpeech: sense.partOfSpeech,
+    })),
+    isCommon: isCommon(entry),
+  };
+}
+
+/** The kana that reads this spelling; a kana word reads as itself. */
+function findReading(entry: JmdictWord, word: string): string {
+  if (entry.kana.some(reading => reading.text === word)) return word;
+  const kana = entry.kana.find(
+    reading =>
+      reading.appliesToKanji.includes(ALL_KANJI) ||
+      reading.appliesToKanji.includes(word),
+  );
+  return kana?.text ?? word;
+}

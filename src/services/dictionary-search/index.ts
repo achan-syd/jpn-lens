@@ -1,0 +1,5 @@
+export {loadDictionary} from './languages/japanese/providers/jmdict/loadDictionary';
+export {searchTerms} from './searchTerms';
+export {lookupWord} from './languages/japanese/providers/jmdict/lookupWord';
+export type {DictionaryEntry, Sense} from './model/types';
+export type {JapaneseEntry} from './languages/japanese/model/types';

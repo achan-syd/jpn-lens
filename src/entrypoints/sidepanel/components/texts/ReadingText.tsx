@@ -1,14 +1,12 @@
 import type {CSSProperties} from 'react';
-import type {Word, ReadingPair} from '@/services/decomposers';
+import type {ReadingPair} from '@/services/decomposers';
 
-type DecomposedTextProperties = {
-  words: Word[];
+type ReadingTextProperties = {
+  parts: readonly ReadingPair[];
 };
 
 /** Text with readings above kanji; sized by its parent's font size. */
-export function DecomposedText({words}: DecomposedTextProperties) {
-  const parts = words.flatMap(word => word.parts);
-
+export function ReadingText({parts}: ReadingTextProperties) {
   return (
     <p className="leading-readings">
       {parts.map((part, index) =>
