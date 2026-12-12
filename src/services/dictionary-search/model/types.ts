@@ -19,5 +19,5 @@ export type DictionaryEntry = {
 /** What each language provides to search its words. */
 export interface LanguageSearch {
   /** The entry of every word that has one, in order. */
-  searchWords(words: readonly Word[]): Promise<DictionaryEntry[]>;
+  searchTerms(passage: readonly Word[]): Promise<DictionaryEntry[]>;
 }
