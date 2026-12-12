@@ -1,15 +1,21 @@
 import type {DictionaryEntry, LanguageSearch} from '../../model/types';
 import {lookupWord} from './providers/jmdict/lookupWord';
+import {DO_NOT_SEARCH} from './searchConfig';
 import {SURU_VERB, type Word} from '@/services/decomposers';
 
 /** The Japanese search, using JMdict. */
 export const searchJapaneseTerms: LanguageSearch = {
   async searchTerms(passage: readonly Word[]): Promise<DictionaryEntry[]> {
-    // TODO: choose which words to search; for now, all of them
-    const entries = await Promise.all(passage.map(lookupEntryOf));
+    // TODO: filter more, e.g. by frequency or length
+    const wordsToSearch = passage.filter(isSearchable);
+    const entries = await Promise.all(wordsToSearch.map(lookupEntryOf));
     return entries.filter(entry => entry !== null);
   },
 };
+
+function isSearchable(word: Word): boolean {
+  return !DO_NOT_SEARCH.includes(word.partOfSpeech);
+}
 
 /** The entry of a word as written, else of its dictionary form, else of its noun. */
 async function lookupEntryOf(word: Word): Promise<DictionaryEntry | null> {
