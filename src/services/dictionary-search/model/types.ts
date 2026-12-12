@@ -1,3 +1,5 @@
+import type {Word} from '@/services/decomposers';
+
 /** One meaning of a word, with the kind of word it is in that meaning. */
 export type Sense = {
   readonly meanings: readonly string[];
@@ -13,3 +15,9 @@ export type DictionaryEntry = {
   readonly reading: string | null;
   readonly senses: readonly Sense[];
 };
+
+/** What each language provides to search its words. */
+export interface LanguageSearch {
+  /** The entry of every word that has one, in order. */
+  searchWords(words: readonly Word[]): Promise<DictionaryEntry[]>;
+}
