@@ -8,6 +8,7 @@ export type Token = IpadicFeatures;
 export const TAG = {
   noun: '名詞',
   suruNoun: 'サ変接続',
+  properNoun: '固有名詞',
   numberNoun: '数',
   pronounNoun: '代名詞',
   suffixNoun: '接尾',
@@ -47,6 +48,7 @@ const PART_OF_SPEECH_BY_TAG: Partial<Record<string, PartOfSpeech>> = {
 
 /** Noun sub-tags that mean something more specific than "noun". */
 const PART_OF_SPEECH_BY_NOUN_TAG: Partial<Record<string, PartOfSpeech>> = {
+  [TAG.properNoun]: 'properNoun',
   [TAG.numberNoun]: 'number',
   [TAG.pronounNoun]: 'pronoun',
   [TAG.naAdjective]: 'adjective',

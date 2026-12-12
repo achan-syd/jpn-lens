@@ -11,6 +11,7 @@ const NO_HIGHLIGHT = '';
 /** Full class names, so Tailwind can find them. */
 const PART_OF_SPEECH_CLASSES: Record<PartOfSpeech, string> = {
   noun: 'bg-blue-200',
+  properNoun: 'bg-sky-200 border-b-2 border-sky-500',
   pronoun: 'bg-cyan-200',
   verb: 'bg-green-200',
   adjective: 'bg-orange-200',
