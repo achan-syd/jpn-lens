@@ -1,7 +1,7 @@
 import {
   DEFAULT_NATIVE_LANGUAGE,
   DEFAULT_TARGET_LANGUAGE,
-} from '@/shared/languages';
+} from '@/services/languages';
 
 // From the language being learned into the reader's own
 const LANGUAGE_PAIR = {

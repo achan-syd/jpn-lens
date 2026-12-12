@@ -1,8 +1,5 @@
 import {useEffect, useState} from 'react';
-import {loadJapaneseRules} from '../languages/japanese/loadJapaneseRules';
-import type {LanguageTextRules, Word} from '../model/types';
-
-let japaneseRulesPromise: Promise<LanguageTextRules> | undefined;
+import {decompose, type Word} from '@/services/decomposers';
 
 /** The words in `text`; empty until the dictionary has loaded. */
 export function useDecomposition(text: string): Word[] {
@@ -24,17 +21,6 @@ export function useDecomposition(text: string): Word[] {
   }, [text]);
 
   return words;
-}
-
-async function decompose(text: string): Promise<Word[]> {
-  const rules = await getJapaneseRules();
-  return rules.decompose(text);
-}
-
-/** Load the dictionary on first use, then reuse it. */
-function getJapaneseRules(): Promise<LanguageTextRules> {
-  japaneseRulesPromise ??= loadJapaneseRules();
-  return japaneseRulesPromise;
 }
 
 function warnDecomposeFailed(error: unknown): void {

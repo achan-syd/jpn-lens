@@ -2,21 +2,13 @@ import {defineConfig} from 'eslint/config';
 import gts from 'gts';
 import reactHooks from 'eslint-plugin-react-hooks';
 
-// The inside of a module. Other code may only use its public API
-// (`index.ts` or `ui.ts`).
-const MODULE_INTERNALS = [
-  '@/modules/*/components/**',
-  '@/modules/*/hooks/**',
-  '@/modules/*/storage/**',
-  '@/modules/*/model/**',
-  '@/modules/*/providers/**',
-  '@/modules/*/languages/**',
-];
+// The inside of a service. Other code may only use its public API
+// (the service's `index.ts`).
+const SERVICE_INTERNALS = ['@/services/*/*'];
 
 const USE_PUBLIC_API = {
-  group: MODULE_INTERNALS,
-  message:
-    'Import a module through its public API (index.ts or ui.ts), not its internals.',
+  group: SERVICE_INTERNALS,
+  message: 'Import a service through its index.ts, not its internals.',
 };
 
 export default defineConfig(
@@ -30,16 +22,19 @@ export default defineConfig(
     rules: {'no-restricted-imports': ['error', {patterns: [USE_PUBLIC_API]}]},
   },
   {
-    // Components only render. They get their data through a hook.
-    files: ['src/modules/*/components/**/*.{ts,tsx}'],
+    // Components only render. They get their data through a hook, so they
+    // may import types from a service but nothing else.
+    files: ['src/entrypoints/sidepanel/components/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
+      'no-restricted-imports': 'off',
+      '@typescript-eslint/no-restricted-imports': [
         'error',
         {
           patterns: [
             USE_PUBLIC_API,
             {
-              group: ['**/storage/**', '**/providers/**'],
+              group: ['@/services/**'],
+              allowTypeImports: true,
               message: 'Components only render. Get data through a hook.',
             },
           ],

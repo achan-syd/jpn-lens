@@ -1,11 +1,11 @@
-import {DecomposedText, useDecomposition} from '@/modules/decomposer/ui';
-import type {Word} from '@/modules/decomposer';
-import {PlainSelectedText, useSelectedText} from '@/modules/retrieval/ui';
-import {
-  TranslatedText,
-  TranslationCard,
-  useTranslation,
-} from '@/modules/translation/ui';
+import type {Word} from '@/services/decomposers';
+import {DecomposedText} from './components/DecomposedText';
+import {PlainSelectedText} from './components/PlainSelectedText';
+import {TranslatedText} from './components/TranslatedText';
+import {TranslationCard} from './components/TranslationCard';
+import {useDecomposition} from './hooks/useDecomposition';
+import {useSelectedText} from './hooks/useSelectedText';
+import {useTranslation} from './hooks/useTranslation';
 import type {ReactNode} from 'react';
 
 const EMPTY_STATE_HINT =

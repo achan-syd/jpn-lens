@@ -1,5 +1,5 @@
 import type {CSSProperties} from 'react';
-import type {Word, ReadingPair} from '../model/types';
+import type {Word, ReadingPair} from '@/services/decomposers';
 
 type DecomposedTextProperties = {
   words: Word[];

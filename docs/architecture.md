@@ -16,37 +16,31 @@ The kuromoji dictionary (~17 MB) is copied into `public/dict/` on install and lo
 
 ```
 src/
-├── entrypoints/            WXT wiring only
-│   ├── background.ts
+├── assets/                 theme.css: Tailwind import and design tokens
+├── entrypoints/            WXT wiring and the side panel UI
+│   ├── background/         index.ts wires contextMenus.ts and selectionHandler.ts
 │   ├── content.ts
 │   └── sidepanel/
-├── modules/                one folder per feature
-│   ├── decomposer/         splits a selection into words
-│   │   ├── index.ts        public API, no React
-│   │   ├── ui.ts           public API, React
-│   │   ├── model/          Word types, the rules interface and recompose
-│   │   ├── languages/      language detection and per-language rules
-│   │   │   └── japanese/   kuromoji loader, tags and rules
-│   │   ├── hooks/          useDecomposition
-│   │   └── components/     DecomposedText
-│   ├── retrieval/          the highlighted text: save, read, show
-│   │   ├── index.ts        public API, no React
-│   │   ├── ui.ts           public API, React
+│       ├── App.tsx
+│       ├── components/     rendering only
+│       └── hooks/          state and logic for the UI
+├── services/               logic with no React; one folder per feature
+│   ├── languages.ts        the supported languages
+│   ├── decomposers/        splits a selection into words
+│   │   ├── index.ts        public API
+│   │   ├── model/          Word, PartOfSpeech and the rules interface
+│   │   └── languages/      language detection and per-language rules
+│   │       └── japanese/   kuromoji loader, tags and rules
+│   ├── retrieval/          the highlighted text: save, read, watch
+│   │   ├── index.ts
 │   │   ├── model/          the SelectedText type
-│   │   ├── storage/        saves and reads the selection
-│   │   ├── hooks/          state and logic for the UI
-│   │   └── components/     rendering only
+│   │   └── storage/        saves and reads the selection
 │   └── translation/        Japanese to English
-│       ├── ui.ts           public API, React
+│       ├── index.ts
 │       ├── model/          the Translation type
-│       ├── providers/      Chrome's built-in translator
-│       ├── hooks/          useTranslation
-│       └── components/     TranslationCard, TranslatedText
-└── shared/                 used by 2+ modules
-    ├── styles/
-    │   └── theme.css       Tailwind import and design tokens
-    ├── languages.ts
-    └── messages.ts
+│       └── providers/      Chrome's built-in translator
+└── utils/
+    └── messaging.ts        messages between content script and background
 ```
 
-Module boundaries are enforced by ESLint: code outside a module imports only `index.ts` or `ui.ts`, and components never import `storage/` or `providers/`.
+Boundaries are enforced by ESLint: code outside a service imports only its `index.ts`, and components import only types from services.
