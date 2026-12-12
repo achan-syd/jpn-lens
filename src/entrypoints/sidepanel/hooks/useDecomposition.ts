@@ -1,4 +1,9 @@
 import {useEffect, useState} from 'react';
+import {
+  DECOMPOSED_EVENT,
+  type DecompositionResult,
+} from '@/config/devServerEvents';
+import {LOG_DECOMPOSITION} from '@/config/featureFlags';
 import {decompose, type Word} from '@/services/decomposers';
 
 /** The words in `text`; empty until the dictionary has loaded. */
@@ -10,7 +15,9 @@ export function useDecomposition(text: string): Word[] {
 
     decompose(text)
       .then(newWords => {
-        if (!isOutdated) setWords(newWords);
+        if (isOutdated) return;
+        setWords(newWords);
+        logDecomposed({text, words: newWords});
       })
       .catch(warnDecomposeFailed);
 
@@ -21,6 +28,11 @@ export function useDecomposition(text: string): Word[] {
   }, [text]);
 
   return words;
+}
+
+/** Dev only: the result is printed in the terminal running `pnpm dev`. */
+function logDecomposed(result: DecompositionResult): void {
+  if (LOG_DECOMPOSITION) import.meta.hot?.send(DECOMPOSED_EVENT, result);
 }
 
 function warnDecomposeFailed(error: unknown): void {
