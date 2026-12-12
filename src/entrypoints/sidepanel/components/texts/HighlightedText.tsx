@@ -8,16 +8,22 @@ const HIGHLIGHT_SCHEME: HighlightScheme = 'byPartOfSpeech';
 
 const HUE_STEP = 47;
 
-const PART_OF_SPEECH_HUES: Record<PartOfSpeech, number | null> = {
-  noun: 210, // blue
-  pronoun: 180, // cyan
-  verb: 130, // green
-  adjective: 35, // orange
-  adverb: 280, // purple
-  particle: 340, // pink
-  auxiliary: 60, // yellow
-  number: 250, // indigo
-  punctuation: null, // none
+const GREY = 'hsl(0 0% 85%)';
+
+const PART_OF_SPEECH_COLORS: Record<PartOfSpeech, string | null> = {
+  noun: toPaleColor(210), // blue
+  pronoun: toPaleColor(180), // cyan
+  verb: toPaleColor(130), // green
+  adjective: toPaleColor(35), // orange
+  adverb: toPaleColor(280), // purple
+  adnominal: toPaleColor(160), // teal
+  conjunction: toPaleColor(15), // red
+  interjection: toPaleColor(300), // magenta
+  prefix: toPaleColor(90), // lime
+  particle: toPaleColor(340), // pink
+  auxiliary: toPaleColor(60), // yellow
+  number: toPaleColor(250), // indigo
+  punctuation: GREY, // grey
   other: null, // none
 };
 
@@ -49,10 +55,8 @@ function toHighlightColor(word: Word, index: number): string | undefined {
       return undefined;
     case 'byPosition':
       return toPaleColor(index * HUE_STEP);
-    case 'byPartOfSpeech': {
-      const hue = PART_OF_SPEECH_HUES[word.partOfSpeech];
-      return hue === null ? undefined : toPaleColor(hue);
-    }
+    case 'byPartOfSpeech':
+      return PART_OF_SPEECH_COLORS[word.partOfSpeech] ?? undefined;
   }
 }
 
