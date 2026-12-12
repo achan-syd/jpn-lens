@@ -17,7 +17,7 @@ The kuromoji dictionary (~17 MB) is copied into `public/dict/` on install and lo
 ```
 src/
 ├── assets/                 theme.css: Tailwind import and design tokens
-├── config/                 devFeatures.ts: dev-only flags, false in production builds
+├── config/                 features.ts: which features each mode has; featureFlags.ts: the build-time flags
 ├── entrypoints/            WXT wiring and the side panel UI
 │   ├── background/         index.ts wires contextMenus.ts and selectionHandler.ts
 │   ├── content.ts

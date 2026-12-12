@@ -22,6 +22,10 @@ jmdict:
 dev:
     pnpm dev
 
+# Run in staging mode: the features staging turns on
+dev-stage:
+    pnpm dev:stage
+
 # Production build
 build:
     pnpm build
