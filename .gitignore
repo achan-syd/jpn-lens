@@ -23,6 +23,10 @@ public/dict/
 # JMdict (downloaded by `pnpm jmdict`)
 public/jmdict/
 
+# Playwright
+test-results/
+playwright-report/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
