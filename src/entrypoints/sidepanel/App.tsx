@@ -2,23 +2,28 @@ import type {Word} from '@/services/decomposers';
 import {DecomposedText} from './components/texts/DecomposedText';
 import {PlainSelectedText} from './components/texts/PlainSelectedText';
 import {TranslatedText} from './components/texts/TranslatedText';
-import {TermsCard, type TermEntry} from './components/cards/TermsCard';
+import {TermsCard} from './components/cards/TermsCard';
 import {TranslationCard} from './components/cards/TranslationCard';
 import {useDecomposition} from './hooks/useDecomposition';
 import {useSelectedText} from './hooks/useSelectedText';
+import {useTermSearch} from './hooks/useTermSearch';
 import {useTranslation} from './hooks/useTranslation';
 import type {ReactNode} from 'react';
-
-// Until the dictionary is wired up.
-const NO_TERMS: readonly TermEntry[] = [];
 
 const EMPTY_STATE_HINT =
   'Highlight text on a page, right-click, and choose “Lens it”.';
 
 export default function App() {
   const selectedText = useSelectedText();
-  const words = useDecomposition(selectedText.text);
-  const translation = useTranslation(words, selectedText.language);
+  const decomposedPassage = useDecomposition(selectedText.text);
+  const dictionaryEntries = useTermSearch(
+    decomposedPassage,
+    selectedText.language,
+  );
+  const passageTranslation = useTranslation(
+    decomposedPassage,
+    selectedText.language,
+  );
 
   return (
     <main className="flex min-h-screen flex-col bg-surface p-4 font-sans text-text">
@@ -27,18 +32,25 @@ export default function App() {
       ) : (
         <>
           <TranslationCard
-            selectedText={toSelectionElement(selectedText.text, words)}
-            translatedText={<TranslatedText translation={translation} />}
+            selectedText={toSelectionElement(
+              selectedText.text,
+              decomposedPassage,
+            )}
+            translatedText={<TranslatedText translation={passageTranslation} />}
           />
-          <TermsCard entries={NO_TERMS} />
+          <TermsCard entries={dictionaryEntries} />
         </>
       )}
     </main>
   );
 }
 
-/** The plain text while the dictionary loads, then the words. */
-function toSelectionElement(text: string, words: Word[]): ReactNode {
-  if (words.length === 0) return <PlainSelectedText selectedText={text} />;
-  return <DecomposedText words={words} />;
+/** The plain text while the dictionary loads, then the decomposed passage. */
+function toSelectionElement(
+  text: string,
+  decomposedPassage: Word[],
+): ReactNode {
+  if (decomposedPassage.length === 0)
+    return <PlainSelectedText selectedText={text} />;
+  return <DecomposedText words={decomposedPassage} />;
 }
