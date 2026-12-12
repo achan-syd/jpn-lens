@@ -37,3 +37,6 @@ playwright-report/
 *.njsproj
 *.sln
 *.sw?
+
+# Local dev settings, e.g. WXT_HIGHLIGHT_WORDS=true
+.env.local

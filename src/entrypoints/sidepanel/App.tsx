@@ -1,5 +1,7 @@
 import type {Word} from '@/services/decomposers';
+import {HIGHLIGHT_WORDS} from '@/config/devFeatures';
 import {DecomposedText} from './components/texts/DecomposedText';
+import {HighlightedText} from './components/texts/HighlightedText';
 import {PlainSelectedText} from './components/texts/PlainSelectedText';
 import {TranslatedText} from './components/texts/TranslatedText';
 import {TermsCard} from './components/cards/TermsCard';
@@ -52,5 +54,6 @@ function toSelectionElement(
 ): ReactNode {
   if (decomposedPassage.length === 0)
     return <PlainSelectedText selectedText={text} />;
+  if (HIGHLIGHT_WORDS) return <HighlightedText words={decomposedPassage} />;
   return <DecomposedText words={decomposedPassage} />;
 }
