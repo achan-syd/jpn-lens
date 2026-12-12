@@ -1,6 +1,10 @@
 import {useEffect, useState} from 'react';
-import {EMPTY_SELECTED_TEXT, type SelectedText} from '../model/types';
-import {getSelectedText, watchSelectedText} from '../storage/selectedText';
+import {
+  EMPTY_SELECTED_TEXT,
+  getSelectedText,
+  watchSelectedText,
+  type SelectedText,
+} from '@/services/retrieval';
 
 /** The saved selection, kept in sync with storage. */
 export function useSelectedText(): SelectedText {

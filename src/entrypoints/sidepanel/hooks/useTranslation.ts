@@ -1,8 +1,7 @@
 import {useEffect, useState} from 'react';
-import {recompose, type Word} from '@/modules/decomposer';
-import {DEFAULT_TARGET_LANGUAGE, type LanguageID} from '@/shared/languages';
-import type {Translation} from '../model/types';
-import {translateText} from '../providers/chromeTranslator';
+import {recompose, type Word} from '@/services/decomposers';
+import {DEFAULT_TARGET_LANGUAGE, type LanguageID} from '@/services/languages';
+import {translateText, type Translation} from '@/services/translation';
 
 const IDLE: Translation = {status: 'idle'};
 const LOADING: Translation = {status: 'loading'};

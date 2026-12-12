@@ -1,5 +1,6 @@
+export {decompose} from './decompose';
 export {detectLanguage} from './languages/detectLanguage';
-export {recompose} from './model/recompose';
+export {recompose} from './recompose';
 export type {
   LanguageTextRules,
   PartOfSpeech,

@@ -1,4 +1,4 @@
-import type {Translation} from '../model/types';
+import type {Translation} from '@/services/translation';
 
 type TranslatedTextProperties = {
   translation: Translation;

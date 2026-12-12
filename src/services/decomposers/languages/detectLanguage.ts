@@ -1,4 +1,4 @@
-import type {LanguageID} from '@/shared/languages';
+import type {LanguageID} from '@/services/languages';
 import {containsJapanese} from './japanese/characters';
 
 /** Which supported language the text is in, or null if none. */
