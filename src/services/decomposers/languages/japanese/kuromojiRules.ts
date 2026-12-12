@@ -34,7 +34,7 @@ export interface JapaneseTokenizer {
 }
 
 /** The verb する, "to do", which turns nouns like 勉強 into verbs. */
-const SURU_VERB = 'する';
+export const SURU_VERB = 'する';
 
 /** What kuromoji writes when it doesn't know a value, e.g. an unknown word's reading. */
 const KUROMOJI_PLACEHOLDER = '*';
