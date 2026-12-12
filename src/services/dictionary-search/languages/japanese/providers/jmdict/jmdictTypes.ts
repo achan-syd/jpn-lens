@@ -21,5 +21,6 @@ export type JmdictKana = JmdictSpelling & {
 };
 
 export type JmdictSense = {
+  readonly partOfSpeech: readonly string[];
   readonly gloss: readonly {readonly text: string}[];
 };
