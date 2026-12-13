@@ -1,7 +1,7 @@
 type Features = {
-  /** Colors each word of the selection by its part of speech. */
+  /** Colors each segment of the selection by its part of speech. */
   readonly highlightDecomposition: boolean;
-  /** Logs each selection's decomposed words to the console. */
+  /** Logs each selection's decomposed segments to the console. */
   readonly logDecomposition: boolean;
 };
 

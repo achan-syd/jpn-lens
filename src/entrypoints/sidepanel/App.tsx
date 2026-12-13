@@ -1,4 +1,4 @@
-import type {Word} from '@/services/decomposers';
+import type {TextSegment} from '@/services/decomposers';
 import {HIGHLIGHT_DECOMPOSITION} from '@/config/featureFlags';
 import {DecomposedText} from './components/texts/DecomposedText';
 import {HighlightedText} from './components/texts/HighlightedText';
@@ -50,11 +50,11 @@ export default function App() {
 /** The plain text while the dictionary loads, then the decomposed passage. */
 function toSelectionElement(
   text: string,
-  decomposedPassage: Word[],
+  decomposedPassage: TextSegment[],
 ): ReactNode {
   if (decomposedPassage.length === 0)
     return <PlainSelectedText selectedText={text} />;
   if (HIGHLIGHT_DECOMPOSITION)
-    return <HighlightedText words={decomposedPassage} />;
-  return <DecomposedText words={decomposedPassage} />;
+    return <HighlightedText segments={decomposedPassage} />;
+  return <DecomposedText segments={decomposedPassage} />;
 }

@@ -4,7 +4,7 @@ import type {PartOfSpeech} from '@/services/decomposers';
 export const DO_NOT_SEARCH: readonly PartOfSpeech[] = [
   'particle',
   'auxiliary',
-  'number',
+  'noun.number',
   'punctuation',
   'other',
 ];

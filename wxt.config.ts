@@ -30,7 +30,7 @@ export default defineConfig({
     plugins: [
       tailwindcss(),
       {
-        name: 'print-decomposed-words',
+        name: 'print-decomposed-segments',
         configureServer(server) {
           server.hot.on(DECOMPOSED_EVENT, logDecompositionResult);
         },
@@ -51,14 +51,16 @@ function toFeatureConstants(mode: string) {
   };
 }
 
-/** One line per word, in the terminal running `pnpm dev`. */
-function logDecompositionResult({text, words}: DecompositionResult): void {
+/** One line per segment, in the terminal running `pnpm dev`. */
+function logDecompositionResult({text, segments}: DecompositionResult): void {
   console.log(styleText('bold', '\njpn-lens selection:'));
   console.log(text);
-  console.log(styleText('bold', `decomposed into ${words.length} words:`));
-  words.forEach(word => console.log(toColoredLine(word)));
+  console.log(
+    styleText('bold', `decomposed into ${segments.length} segments:`),
+  );
+  segments.forEach(segment => console.log(toColoredLine(segment)));
 }
 
-function toColoredLine(word: unknown): string {
-  return inspect(word, {colors: true, depth: null, breakLength: Infinity});
+function toColoredLine(segment: unknown): string {
+  return inspect(segment, {colors: true, depth: null, breakLength: Infinity});
 }

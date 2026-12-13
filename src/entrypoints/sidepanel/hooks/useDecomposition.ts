@@ -4,20 +4,20 @@ import {
   type DecompositionResult,
 } from '@/config/devServerEvents';
 import {LOG_DECOMPOSITION} from '@/config/featureFlags';
-import {decompose, type Word} from '@/services/decomposers';
+import {decompose, type TextSegment} from '@/services/decomposers';
 
-/** The words in `text`; empty until the dictionary has loaded. */
-export function useDecomposition(text: string): Word[] {
-  const [words, setWords] = useState<Word[]>([]);
+/** The segments in `text`; empty until the dictionary has loaded. */
+export function useDecomposition(text: string): TextSegment[] {
+  const [segments, setSegments] = useState<TextSegment[]>([]);
 
   useEffect(() => {
     let isOutdated = false;
 
     decompose(text)
-      .then(newWords => {
+      .then(newSegments => {
         if (isOutdated) return;
-        setWords(newWords);
-        logDecomposed({text, words: newWords});
+        setSegments(newSegments);
+        logDecomposed({text, segments: newSegments});
       })
       .catch(warnDecomposeFailed);
 
@@ -27,7 +27,7 @@ export function useDecomposition(text: string): Word[] {
     };
   }, [text]);
 
-  return words;
+  return segments;
 }
 
 /** Dev only: the result is printed in the terminal running `pnpm dev`. */

@@ -1,13 +1,15 @@
-import type {Word} from '@/services/decomposers';
+import type {TextSegment} from '@/services/decomposers';
 import {ReadingText} from './ReadingText';
 
 type DecomposedTextProperties = {
-  words: Word[];
+  segments: TextSegment[];
 };
 
-/** The selection's words, with readings above kanji. */
-export function DecomposedText({words}: DecomposedTextProperties) {
+/** The selection's segments, with readings above kanji. */
+export function DecomposedText({segments}: DecomposedTextProperties) {
   return (
-    <ReadingText readingPairs={words.flatMap(word => word.readingPairs)} />
+    <ReadingText
+      readingPairs={segments.flatMap(segment => segment.readingPairs)}
+    />
   );
 }

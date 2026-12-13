@@ -1,18 +1,18 @@
 import {useEffect, useState} from 'react';
-import {recompose, type Word} from '@/services/decomposers';
+import {recompose, type TextSegment} from '@/services/decomposers';
 import {DEFAULT_TARGET_LANGUAGE, type LanguageID} from '@/services/languages';
 import {translateText, type Translation} from '@/services/translation';
 
 const IDLE: Translation = {status: 'idle'};
 const LOADING: Translation = {status: 'loading'};
 
-/** The translation of the words. */
+/** The translation of the segments. */
 export function useTranslation(
-  words: readonly Word[],
+  segments: readonly TextSegment[],
   language: LanguageID | null,
 ): Translation {
   const isTranslatable = language === DEFAULT_TARGET_LANGUAGE;
-  const text = isTranslatable ? recompose(words) : '';
+  const text = isTranslatable ? recompose(segments) : '';
   const [result, setResult] = useState({sourceText: '', translation: LOADING});
 
   useEffect(() => {

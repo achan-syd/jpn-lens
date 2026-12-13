@@ -1,4 +1,4 @@
-import type {Word} from '@/services/decomposers';
+import type {TextSegment} from '@/services/decomposers';
 
 /** One meaning of a word, with the kind of word it is in that meaning. */
 export type Sense = {
@@ -16,8 +16,8 @@ export type DictionaryEntry = {
   readonly senses: readonly Sense[];
 };
 
-/** What each language provides to search its words. */
+/** What each language provides to search its segments. */
 export interface LanguageSearch {
-  /** The entry of every word that has one, in order. */
-  searchTerms(passage: readonly Word[]): Promise<DictionaryEntry[]>;
+  /** The entry of every segment that has one, in order. */
+  searchTerms(passage: readonly TextSegment[]): Promise<DictionaryEntry[]>;
 }

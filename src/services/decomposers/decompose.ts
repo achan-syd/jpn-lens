@@ -1,10 +1,10 @@
 import {loadJapaneseRules} from './languages/japanese/loadJapaneseRules';
-import type {LanguageTextRules, Word} from './model/types';
+import type {LanguageTextRules, TextSegment} from './model/types';
 
 let japaneseRulesPromise: Promise<LanguageTextRules> | undefined;
 
-/** Split the text into words; the first call loads the dictionary. */
-export async function decompose(text: string): Promise<Word[]> {
+/** Split the text into segments; the first call loads the dictionary. */
+export async function decompose(text: string): Promise<TextSegment[]> {
   const rules = await getJapaneseRules();
   return rules.decompose(text);
 }
