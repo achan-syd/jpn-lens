@@ -13,7 +13,7 @@ export function CompactEntry({entry}: CompactEntryProperties) {
   return (
     <div>
       <div className="term-word">
-        <ReadingText parts={toReadingParts(entry)} />
+        <ReadingText readingPairs={toReadingPairs(entry)} />
       </div>
       <p className="term-meaning">{topSense?.meanings.join('; ')}</p>
     </div>
@@ -21,6 +21,6 @@ export function CompactEntry({entry}: CompactEntryProperties) {
 }
 
 /** The term with its reading above; a word written as read needs none. */
-function toReadingParts({term, reading}: DictionaryEntry): ReadingPair[] {
+function toReadingPairs({term, reading}: DictionaryEntry): ReadingPair[] {
   return [{text: term, reading}];
 }

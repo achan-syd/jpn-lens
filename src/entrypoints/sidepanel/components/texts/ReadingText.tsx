@@ -2,29 +2,29 @@ import type {CSSProperties} from 'react';
 import type {ReadingPair} from '@/services/decomposers';
 
 type ReadingTextProperties = {
-  parts: readonly ReadingPair[];
+  readingPairs: readonly ReadingPair[];
 };
 
-type ReadingPartsProperties = {
-  parts: readonly ReadingPair[];
+type ReadingPairsProperties = {
+  readingPairs: readonly ReadingPair[];
 };
 
 /** Text with readings above kanji; sized by its parent's font size. */
-export function ReadingText({parts}: ReadingTextProperties) {
+export function ReadingText({readingPairs}: ReadingTextProperties) {
   return (
     <p className="leading-readings">
-      <ReadingParts parts={parts} />
+      <ReadingPairs readingPairs={readingPairs} />
     </p>
   );
 }
 
-/** The parts with readings, inline so a parent can wrap them. */
-export function ReadingParts({parts}: ReadingPartsProperties) {
-  return parts.map((part, index) =>
-    part.reading === null ? (
-      <span key={index}>{part.text}</span>
+/** The reading pairs, inline so a parent can wrap them. */
+export function ReadingPairs({readingPairs}: ReadingPairsProperties) {
+  return readingPairs.map((pair, index) =>
+    pair.reading === null ? (
+      <span key={index}>{pair.text}</span>
     ) : (
-      <ReadingPair key={index} text={part.text} reading={part.reading} />
+      <ReadingPair key={index} text={pair.text} reading={pair.reading} />
     ),
   );
 }
