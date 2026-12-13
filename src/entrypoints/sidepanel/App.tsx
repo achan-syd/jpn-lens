@@ -7,6 +7,7 @@ import {TranslatedText} from './components/texts/TranslatedText';
 import {TermsCard} from './components/cards/TermsCard';
 import {TranslationCard} from './components/cards/TranslationCard';
 import {useDecomposition} from './hooks/useDecomposition';
+import {useLogDecomposition} from './hooks/useLogDecomposition';
 import {useSelectedText} from './hooks/useSelectedText';
 import {useTermSearch} from './hooks/useTermSearch';
 import {useTranslation} from './hooks/useTranslation';
@@ -18,6 +19,7 @@ const EMPTY_STATE_HINT =
 export default function App() {
   const selectedText = useSelectedText();
   const decomposedPassage = useDecomposition(selectedText.text);
+  useLogDecomposition(decomposedPassage);
   const dictionaryEntries = useTermSearch(
     decomposedPassage,
     selectedText.language,
@@ -40,7 +42,10 @@ export default function App() {
             )}
             translatedText={<TranslatedText translation={passageTranslation} />}
           />
-          <TermsCard entries={dictionaryEntries} />
+          <TermsCard
+            entries={dictionaryEntries}
+            isDetailed={decomposedPassage.length === 1}
+          />
         </>
       )}
     </main>

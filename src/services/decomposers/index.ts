@@ -4,6 +4,7 @@ export {isCompound} from './isCompound';
 export {isKindOf, toParent} from './model/partOfSpeech';
 export {SURU_VERB} from './languages/japanese/kuromojiRules';
 export {recompose} from './recompose';
+export {toReadingPairs} from './toReadingPairs';
 export type {
   CompoundSegment,
   LanguageTextRules,

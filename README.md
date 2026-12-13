@@ -47,7 +47,7 @@ Libraries and data:
 
 - **[kuromoji](https://github.com/patdx/kuromoji.js):** NLP library for Japanese text. Extracts, decomposes and classifies words.
 - **[JMdict](https://www.edrdg.org/jmdict/j_jmdict.html):** the Japanese-English dictionary data.
-- **[jmdict-simplified](https://github.com/scriptin/jmdict-simplified):** JMdict as JSON, which is what the app loads. `just setup` downloads it, plus a version with example sentences.
+- **[jmdict-simplified](https://github.com/scriptin/jmdict-simplified):** JMdict as JSON, which is what the app loads. `just setup` downloads the build with example sentences.
 - **[Tatoeba](https://tatoeba.org):** where those example sentences come from, in Japanese with English translations.
 
 Chrome's built-in translator handles translation, so there's nothing to install for it.

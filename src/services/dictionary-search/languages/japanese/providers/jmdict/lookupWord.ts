@@ -1,5 +1,6 @@
 import type {JapaneseEntry} from '../../model/types';
-import type {JmdictWord} from './jmdictTypes';
+import type {Example} from '../../../../model/types';
+import type {JmdictExample, JmdictWord} from './jmdictTypes';
 import {loadDictionary} from './loadDictionary';
 
 const ALL_KANJI = '*';
@@ -35,6 +36,7 @@ function toEntry(entry: JmdictWord, word: string): JapaneseEntry {
     senses: entry.sense.map(sense => ({
       meanings: sense.gloss.map(gloss => gloss.text),
       partsOfSpeech: sense.partOfSpeech,
+      examples: sense.examples.flatMap(toExample),
     })),
     isCommon: isCommon(entry),
   };
@@ -49,4 +51,12 @@ function findReading(entry: JmdictWord, word: string): string {
       reading.appliesToKanji.includes(word),
   );
   return kana?.text ?? word;
+}
+
+/** The Japanese sentence with its English translation; none if either is missing. */
+function toExample({sentences}: JmdictExample): Example[] {
+  const japanese = sentences.find(sentence => sentence.lang === 'jpn');
+  const english = sentences.find(sentence => sentence.lang === 'eng');
+  if (!japanese || !english) return [];
+  return [{text: japanese.text, translation: english.text}];
 }

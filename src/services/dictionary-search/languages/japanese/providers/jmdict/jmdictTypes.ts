@@ -23,4 +23,13 @@ export type JmdictKana = JmdictSpelling & {
 export type JmdictSense = {
   readonly partOfSpeech: readonly string[];
   readonly gloss: readonly {readonly text: string}[];
+  readonly examples: readonly JmdictExample[];
+};
+
+/** A Tatoeba sentence pair that uses the word in this sense. */
+export type JmdictExample = {
+  readonly sentences: readonly {
+    readonly lang: string;
+    readonly text: string;
+  }[];
 };

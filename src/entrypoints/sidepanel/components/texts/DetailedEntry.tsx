@@ -1,23 +1,54 @@
-import type {DictionaryEntry} from '@/services/dictionary-search';
+import type {ReadingPair} from '@/services/decomposers';
+import type {
+  DictionaryEntry,
+  Example as ExampleSentence,
+} from '@/services/dictionary-search';
+import {useReadingPairs} from '../../hooks/useReadingPairs';
+import {ReadingText} from './ReadingText';
 
 type DetailedEntryProperties = {
   entry: DictionaryEntry;
 };
 
-/** The whole entry: every sense with its parts of speech. */
+/** The whole entry: the word with its reading, then every definition. */
 export function DetailedEntry({entry}: DetailedEntryProperties) {
   return (
     <div>
-      {/* TODO: the term with its reading, like CompactEntry */}
-      {/* TODO: one block per sense */}
-      {entry.senses.map((sense, index) => (
-        <div key={index}>
-          {/* TODO: parts of speech, e.g. noun, suru verb */}
-          {/* TODO: numbered meanings */}
-          <p>{sense.meanings.join('; ')}</p>
-        </div>
-      ))}
-      {/* TODO: Japanese-only fields, e.g. isCommon */}
+      <div className="term-word-detailed">
+        <ReadingText readingPairs={toReadingPairs(entry)} />
+      </div>
+      <ol className="term-definitions">
+        {entry.senses.map((sense, index) => (
+          <li key={index}>
+            {sense.meanings.join('; ')}
+            {sense.examples[0] && <Example example={sense.examples[0]} />}
+          </li>
+        ))}
+      </ol>
     </div>
   );
+}
+
+type ExampleProperties = {
+  example: ExampleSentence;
+};
+
+/** The sentence with readings above kanji, and its translation below. */
+function Example({example}: ExampleProperties) {
+  const readingPairs = useReadingPairs(example.text);
+  return (
+    <div className="term-example">
+      {readingPairs.length === 0 ? (
+        <p>{example.text}</p>
+      ) : (
+        <ReadingText readingPairs={readingPairs} />
+      )}
+      <p>{example.translation}</p>
+    </div>
+  );
+}
+
+/** The term with its reading above; a word written as read needs none. */
+function toReadingPairs({term, reading}: DictionaryEntry): ReadingPair[] {
+  return [{text: term, reading}];
 }

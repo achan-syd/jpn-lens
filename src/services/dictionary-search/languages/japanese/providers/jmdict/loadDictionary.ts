@@ -2,7 +2,7 @@ import type {PublicPath} from 'wxt/browser';
 import type {Jmdict} from './jmdictTypes';
 
 /** Where `pnpm jmdict` puts the dictionary inside the extension. */
-const JMDICT_PATH = '/jmdict/jmdict-eng.json' as PublicPath;
+const JMDICT_PATH = '/jmdict/jmdict-examples-eng.json' as PublicPath;
 
 let dictionaryPromise: Promise<Jmdict> | undefined;
 
