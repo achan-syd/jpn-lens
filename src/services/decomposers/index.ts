@@ -7,6 +7,6 @@ export type {
   CompoundNoun,
   LanguageTextRules,
   PartOfSpeech,
-  Word,
+  TextSegment,
   ReadingPair,
 } from './model/types';

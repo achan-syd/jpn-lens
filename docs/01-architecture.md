@@ -29,7 +29,7 @@ src/
 │   ├── languages.ts        the supported languages
 │   ├── decomposers/        splits a selection into words
 │   │   ├── index.ts        public API
-│   │   ├── model/          Word, PartOfSpeech and the rules interface
+│   │   ├── model/          TextSegment, PartOfSpeech and the rules interface
 │   │   └── languages/      language detection and per-language rules
 │   │       └── japanese/   kuromoji loader, tags and rules
 │   ├── dictionary-search/  JMdict, loaded when the side panel starts

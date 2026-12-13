@@ -1,29 +1,29 @@
 /**
- * @file Splits Japanese text into words using kuromoji's tokens.
+ * @file Splits Japanese text into segments using kuromoji's tokens.
  *
  * Call hierarchy:
  *
  * ```
  * decompose
- * ├── groupTokensByWord
- * │   └── startsNewWord
- * │       └── joinsPreviousWord
+ * ├── groupTokensBySegment
+ * │   └── startsNewSegment
+ * │       └── joinsPreviousSegment
  * │           ├── followsPrefix
  * │           ├── isGrammarEnding
  * │           │   └── isHelper
  * │           ├── isSuffix
  * │           ├── formsSuruVerb
  * │           └── formsCompoundNoun
- * └── toWord
- *     ├── toPlainWord
+ * └── toTextSegment
+ *     ├── toPlainSegment
  *     │   ├── findStemIndex (uses isGrammarEnding)
- *     │   ├── toWordPartOfSpeech
+ *     │   ├── toSegmentPartOfSpeech
  *     │   ├── joinText
  *     │   ├── toDictionaryForm
  *     │   ├── joinReading
  *     │   │   └── toTokenReading
  *     │   └── addFurigana (readings.ts)
- *     └── toCompoundNoun (calls toWord for each token)
+ *     └── toCompoundNoun (calls toTextSegment for each token)
  * ```
  */
 
@@ -31,7 +31,7 @@ import type {
   CompoundNoun,
   LanguageTextRules,
   PartOfSpeech,
-  Word,
+  TextSegment,
 } from '../../model/types';
 import {TAG, toPartOfSpeech, type Token} from './kuromojiTags';
 import {addFurigana} from './readings';
@@ -51,19 +51,19 @@ const KUROMOJI_PLACEHOLDER = '*';
 export class KuromojiJapaneseRules implements LanguageTextRules {
   constructor(private readonly tokenizer: JapaneseTokenizer) {}
 
-  /** Split text into words, in order. */
-  decompose(text: string): Word[] {
+  /** Split text into segments, in order. */
+  decompose(text: string): TextSegment[] {
     const tokens = this.tokenizer.tokenize(text);
-    return groupTokensByWord(tokens).map(toWord);
+    return groupTokensBySegment(tokens).map(toTextSegment);
   }
 }
 
-/** Group tokens into words, e.g. 食べ + まし + た → 食べました. */
-function groupTokensByWord(tokens: Token[]): Token[][] {
+/** Group tokens into segments, e.g. 食べ + まし + た → 食べました. */
+function groupTokensBySegment(tokens: Token[]): Token[][] {
   const groups: Token[][] = [];
   tokens.forEach((token, index) => {
     const currentGroup = groups.at(-1);
-    if (currentGroup && !startsNewWord(token, tokens[index - 1])) {
+    if (currentGroup && !startsNewSegment(token, tokens[index - 1])) {
       currentGroup.push(token);
     } else {
       groups.push([token]);
@@ -72,16 +72,16 @@ function groupTokensByWord(tokens: Token[]): Token[][] {
   return groups;
 }
 
-/** Is this token the start of a new word? The first token always is. */
-function startsNewWord(
+/** Is this token the start of a new segment? The first token always is. */
+function startsNewSegment(
   token: Token,
   previousToken: Token | undefined,
 ): boolean {
-  return !previousToken || !joinsPreviousWord(token, previousToken);
+  return !previousToken || !joinsPreviousSegment(token, previousToken);
 }
 
-/** Does this token attach to the word before it? */
-function joinsPreviousWord(token: Token, previousToken: Token): boolean {
+/** Does this token attach to the segment before it? */
+function joinsPreviousSegment(token: Token, previousToken: Token): boolean {
   return (
     followsPrefix(previousToken) ||
     isGrammarEnding(token) ||
@@ -128,29 +128,29 @@ function formsCompoundNoun(token: Token, previousToken: Token): boolean {
   return token.pos === TAG.noun && previousToken.pos === TAG.noun;
 }
 
-/** Turn one word's tokens into a Word; a compound noun also gets its components. */
-function toWord(tokens: Token[]): Word {
-  const word = toPlainWord(tokens);
-  if (word.partOfSpeech !== 'compoundNoun') return word;
-  return toCompoundNoun(word, tokens);
+/** Turn one segment's tokens into a TextSegment; a compound noun also gets its components. */
+function toTextSegment(tokens: Token[]): TextSegment {
+  const segment = toPlainSegment(tokens);
+  if (segment.partOfSpeech !== 'compoundNoun') return segment;
+  return toCompoundNoun(segment, tokens);
 }
 
 /** A compound noun with one component per token, e.g. 総合 + 情報 + サイト. */
-function toCompoundNoun(word: Word, tokens: Token[]): CompoundNoun {
-  const components = tokens.map(token => toWord([token]));
+function toCompoundNoun(segment: TextSegment, tokens: Token[]): CompoundNoun {
+  const components = tokens.map(token => toTextSegment([token]));
   return {
-    ...word,
+    ...segment,
     partOfSpeech: 'compoundNoun',
     readingPairs: components.flatMap(component => component.readingPairs),
     components,
   };
 }
 
-/** Turn one word's tokens into a Word, e.g. 食べました → 食べる, verb. */
-function toPlainWord(tokens: Token[]): Word {
+/** Turn one segment's tokens into a TextSegment, e.g. 食べました → 食べる, verb. */
+function toPlainSegment(tokens: Token[]): TextSegment {
   const stemIndex = findStemIndex(tokens);
   const stem = tokens[stemIndex];
-  if (!stem) throw new Error('A word needs at least one token');
+  if (!stem) throw new Error('A segment needs at least one token');
 
   const text = joinText(tokens);
   const tokensBeforeStem = tokens.slice(0, stemIndex);
@@ -158,12 +158,12 @@ function toPlainWord(tokens: Token[]): Word {
     text,
     dictionaryForm: joinText(tokensBeforeStem) + toDictionaryForm(stem),
     readingPairs: addFurigana(text, joinReading(tokens)),
-    partOfSpeech: toWordPartOfSpeech(tokens, stem),
+    partOfSpeech: toSegmentPartOfSpeech(tokens, stem),
   };
 }
 
-/** The stem's part of speech; a word of several nouns is a compound noun. */
-function toWordPartOfSpeech(tokens: Token[], stem: Token): PartOfSpeech {
+/** The stem's part of speech; a segment of several nouns is a compound noun. */
+function toSegmentPartOfSpeech(tokens: Token[], stem: Token): PartOfSpeech {
   const partOfSpeech = toPartOfSpeech(stem);
   const nounCount = tokens.filter(token => token.pos === TAG.noun).length;
   const isCompound = partOfSpeech === 'noun' && nounCount > 1;

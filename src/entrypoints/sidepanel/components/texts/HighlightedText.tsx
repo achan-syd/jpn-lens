@@ -1,9 +1,9 @@
-import type {PartOfSpeech, Word} from '@/services/decomposers';
+import type {PartOfSpeech, TextSegment} from '@/services/decomposers';
 import {ReadingPairs} from './ReadingText';
 
 type HighlightScheme = 'none' | 'byPosition' | 'byPartOfSpeech';
 
-/** Internal setting: how HighlightedText colors its words. */
+/** Internal setting: how HighlightedText colors its segments. */
 const HIGHLIGHT_SCHEME: HighlightScheme = 'byPartOfSpeech';
 
 const NO_HIGHLIGHT = '';
@@ -40,33 +40,33 @@ const POSITION_CLASSES = [
 ];
 
 type HighlightedTextProperties = {
-  words: Word[];
+  segments: TextSegment[];
 };
 
-/** DecomposedText with each word colored by the highlight scheme. */
-export function HighlightedText({words}: HighlightedTextProperties) {
+/** DecomposedText with each segment colored by the highlight scheme. */
+export function HighlightedText({segments}: HighlightedTextProperties) {
   return (
     <p className="leading-readings">
-      {words.map((word, index) => (
+      {segments.map((segment, index) => (
         <span
           key={index}
-          className={`rounded-sm ${toHighlightClass(word, index)}`}
+          className={`rounded-sm ${toHighlightClass(segment, index)}`}
         >
-          <ReadingPairs readingPairs={word.readingPairs} />
+          <ReadingPairs readingPairs={segment.readingPairs} />
         </span>
       ))}
     </p>
   );
 }
 
-/** The background class of a word. */
-function toHighlightClass(word: Word, index: number): string {
+/** The background class of a segment. */
+function toHighlightClass(segment: TextSegment, index: number): string {
   switch (HIGHLIGHT_SCHEME) {
     case 'none':
       return NO_HIGHLIGHT;
     case 'byPosition':
       return POSITION_CLASSES[index % POSITION_CLASSES.length] ?? NO_HIGHLIGHT;
     case 'byPartOfSpeech':
-      return PART_OF_SPEECH_CLASSES[word.partOfSpeech];
+      return PART_OF_SPEECH_CLASSES[segment.partOfSpeech];
   }
 }

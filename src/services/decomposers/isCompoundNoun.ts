@@ -1,6 +1,6 @@
-import type {CompoundNoun, Word} from './model/types';
+import type {CompoundNoun, TextSegment} from './model/types';
 
-/** Is the word a compound noun, so it has components? */
-export function isCompoundNoun(word: Word): word is CompoundNoun {
-  return word.partOfSpeech === 'compoundNoun';
+/** Is the segment a compound noun, so it has components? */
+export function isCompoundNoun(segment: TextSegment): segment is CompoundNoun {
+  return segment.partOfSpeech === 'compoundNoun';
 }

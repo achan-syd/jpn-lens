@@ -1,6 +1,6 @@
-import type {Word} from './model/types';
+import type {TextSegment} from './model/types';
 
-/** Rebuild the text from its words. */
-export function recompose(words: readonly Word[]): string {
-  return words.map(word => word.text).join('');
+/** Rebuild the text from its segments. */
+export function recompose(segments: readonly TextSegment[]): string {
+  return segments.map(segment => segment.text).join('');
 }
