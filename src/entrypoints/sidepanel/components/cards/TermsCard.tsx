@@ -11,9 +11,8 @@ export function TermsCard({entries}: TermsCardProperties) {
     <div className="terms-card">
       <h2 className="terms-title">Terms</h2>
       <ul>
-        {entries.map((entry, index) => (
-          // The same word can appear twice, so the id alone isn't unique.
-          <li key={`${index}-${entry.id}`} className="term-row">
+        {entries.map(entry => (
+          <li key={entry.id} className="term-row">
             <CompactEntry entry={entry} />
           </li>
         ))}
