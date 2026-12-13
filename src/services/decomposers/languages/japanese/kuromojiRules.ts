@@ -17,20 +17,20 @@
  * └── toTextSegment
  *     ├── toPlainSegment
  *     │   ├── findStemIndex (uses isGrammarEnding)
- *     │   ├── toSegmentPartOfSpeech
  *     │   ├── joinText
  *     │   ├── toDictionaryForm
  *     │   ├── joinReading
  *     │   │   └── toTokenReading
  *     │   └── addFurigana (readings.ts)
- *     └── toCompoundNoun (calls toTextSegment for each token)
+ *     ├── isCompoundNoun
+ *     └── toCompoundSegment (calls toTextSegment for each token)
  * ```
  */
 
+import {isKindOf} from '../../model/partOfSpeech';
 import type {
-  CompoundNoun,
+  CompoundSegment,
   LanguageTextRules,
-  PartOfSpeech,
   TextSegment,
 } from '../../model/types';
 import {TAG, toPartOfSpeech, type Token} from './kuromojiTags';
@@ -131,16 +131,24 @@ function formsCompoundNoun(token: Token, previousToken: Token): boolean {
 /** Turn one segment's tokens into a TextSegment; a compound noun also gets its components. */
 function toTextSegment(tokens: Token[]): TextSegment {
   const segment = toPlainSegment(tokens);
-  if (segment.partOfSpeech !== 'compoundNoun') return segment;
-  return toCompoundNoun(segment, tokens);
+  if (!isCompoundNoun(segment, tokens)) return segment;
+  return toCompoundSegment(segment, tokens);
 }
 
-/** A compound noun with one component per token, e.g. 総合 + 情報 + サイト. */
-function toCompoundNoun(segment: TextSegment, tokens: Token[]): CompoundNoun {
+/** Is it a noun made of several nouns, e.g. 総合 + 情報 + サイト? */
+function isCompoundNoun(segment: TextSegment, tokens: Token[]): boolean {
+  const nounCount = tokens.filter(token => token.pos === TAG.noun).length;
+  return isKindOf(segment.partOfSpeech, 'noun') && nounCount > 1;
+}
+
+/** A compound with one component per token. */
+function toCompoundSegment(
+  segment: TextSegment,
+  tokens: Token[],
+): CompoundSegment {
   const components = tokens.map(token => toTextSegment([token]));
   return {
     ...segment,
-    partOfSpeech: 'compoundNoun',
     readingPairs: components.flatMap(component => component.readingPairs),
     components,
   };
@@ -158,16 +166,8 @@ function toPlainSegment(tokens: Token[]): TextSegment {
     text,
     dictionaryForm: joinText(tokensBeforeStem) + toDictionaryForm(stem),
     readingPairs: addFurigana(text, joinReading(tokens)),
-    partOfSpeech: toSegmentPartOfSpeech(tokens, stem),
+    partOfSpeech: toPartOfSpeech(stem),
   };
-}
-
-/** The stem's part of speech; a segment of several nouns is a compound noun. */
-function toSegmentPartOfSpeech(tokens: Token[], stem: Token): PartOfSpeech {
-  const partOfSpeech = toPartOfSpeech(stem);
-  const nounCount = tokens.filter(token => token.pos === TAG.noun).length;
-  const isCompound = partOfSpeech === 'noun' && nounCount > 1;
-  return isCompound ? 'compoundNoun' : partOfSpeech;
 }
 
 /** The last token that carries meaning, e.g. 食べ in 食べました. */

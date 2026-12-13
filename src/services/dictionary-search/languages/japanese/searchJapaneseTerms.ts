@@ -3,7 +3,8 @@ import {lookupWord} from './providers/jmdict/lookupWord';
 import {DO_NOT_SEARCH} from './searchConfig';
 import {
   SURU_VERB,
-  isCompoundNoun,
+  isCompound,
+  isKindOf,
   type TextSegment,
 } from '@/services/decomposers';
 
@@ -22,14 +23,14 @@ async function searchSegments(
 }
 
 function isSearchable(segment: TextSegment): boolean {
-  return !DO_NOT_SEARCH.includes(segment.partOfSpeech);
+  return !DO_NOT_SEARCH.some(kind => isKindOf(segment.partOfSpeech, kind));
 }
 
 /** The segment's entry, then its components' entries if it is a compound. */
 async function searchSegment(segment: TextSegment): Promise<DictionaryEntry[]> {
   const entry = await lookupEntryOf(segment);
   const segmentEntries = entry === null ? [] : [entry];
-  if (!isCompoundNoun(segment)) return segmentEntries;
+  if (!isCompound(segment)) return segmentEntries;
 
   const componentEntries = await searchSegments(segment.components);
   return [...segmentEntries, ...componentEntries];

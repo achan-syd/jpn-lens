@@ -1,5 +1,5 @@
 import type {IpadicFeatures} from '@patdx/kuromoji';
-import type {PartOfSpeech} from '../../model/types';
+import type {PartOfSpeech} from '../../model/partOfSpeech';
 
 /** One piece of text kuromoji split out, with its part of speech. */
 export type Token = IpadicFeatures;
@@ -7,6 +7,7 @@ export type Token = IpadicFeatures;
 /** kuromoji's part-of-speech tags, named in English. */
 export const TAG = {
   noun: '名詞',
+  generalNoun: '一般',
   suruNoun: 'サ変接続',
   properNoun: '固有名詞',
   numberNoun: '数',
@@ -35,7 +36,7 @@ export const TAG = {
 const PART_OF_SPEECH_BY_TAG: Partial<Record<string, PartOfSpeech>> = {
   [TAG.noun]: 'noun',
   [TAG.verb]: 'verb',
-  [TAG.iAdjective]: 'adjective',
+  [TAG.iAdjective]: 'adjective.i',
   [TAG.adverb]: 'adverb',
   [TAG.adnominal]: 'adnominal',
   [TAG.conjunction]: 'conjunction',
@@ -48,10 +49,12 @@ const PART_OF_SPEECH_BY_TAG: Partial<Record<string, PartOfSpeech>> = {
 
 /** Noun sub-tags that mean something more specific than "noun". */
 const PART_OF_SPEECH_BY_NOUN_TAG: Partial<Record<string, PartOfSpeech>> = {
-  [TAG.properNoun]: 'properNoun',
-  [TAG.numberNoun]: 'number',
-  [TAG.pronounNoun]: 'pronoun',
-  [TAG.naAdjective]: 'adjective',
+  [TAG.generalNoun]: 'noun.common',
+  [TAG.properNoun]: 'noun.proper',
+  [TAG.numberNoun]: 'noun.number',
+  [TAG.pronounNoun]: 'noun.pronoun',
+  [TAG.suruNoun]: 'noun.suru',
+  [TAG.naAdjective]: 'adjective.na',
 };
 
 /** Translate a token's kuromoji tags into a PartOfSpeech. */
