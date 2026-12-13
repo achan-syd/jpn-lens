@@ -2,7 +2,7 @@ export {decompose} from './decompose';
 export {detectLanguage} from './languages/detectLanguage';
 export {isCompound} from './isCompound';
 export {isKindOf, toParent} from './model/partOfSpeech';
-export {SURU_VERB} from './languages/japanese/kuromojiRules';
+export {SURU_VERB} from './languages/japanese/sudachiTags';
 export {recompose} from './recompose';
 export {toReadingPairs} from './toReadingPairs';
 export type {

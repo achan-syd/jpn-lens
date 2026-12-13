@@ -91,7 +91,7 @@ classDiagram
     class Translation {
       +translate(text) string
     }
-    class Kuromoji {
+    class Sudachi {
       <<library>>
       +tokenize(text) Token[]
     }
@@ -116,8 +116,8 @@ classDiagram
   App --> DictionarySearch : search terms
   App --> Translation : translate
 
-  Decomposers --> Kuromoji : tokenize input
-  Kuromoji ..> Decomposers : tokens
+  Decomposers --> Sudachi : tokenize input
+  Sudachi ..> Decomposers : tokens
   DictionarySearch --> JMdict : look up word
   JMdict ..> DictionarySearch : entry
   Translation --> ChromeTranslator : translate text
@@ -152,9 +152,9 @@ src/
 │   │   │   └── partOfSpeech.ts
 │   │   └── languages/
 │   │       └── japanese/
-│   │           ├── kuromojiLoader.ts
-│   │           ├── kuromojiRules.ts
-│   │           └── kuromojiTags.ts
+│   │           ├── sudachiLoader.ts
+│   │           ├── sudachiRules.ts
+│   │           └── sudachiTags.ts
 │   │
 │   ├── dictionary-search/  dictionary search logic
 │   │   ├── index.ts

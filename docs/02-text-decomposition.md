@@ -8,7 +8,7 @@ classDiagram
     <<interface>>
     +decompose(text) TextSegment[]
   }
-  class KuromojiJapaneseRules {
+  class SudachiJapaneseRules {
     -tokenizer JapaneseTokenizer
     +decompose(text) TextSegment[]
   }
@@ -48,8 +48,8 @@ classDiagram
     other
   }
 
-  LanguageTextRules <|.. KuromojiJapaneseRules : implements
-  KuromojiJapaneseRules ..> TextSegment : creates
+  LanguageTextRules <|.. SudachiJapaneseRules : implements
+  SudachiJapaneseRules ..> TextSegment : creates
   TextSegment <|-- CompoundSegment : extends
   CompoundSegment o-- TextSegment : components
   TextSegment *-- ReadingPair : readingPairs
@@ -65,23 +65,23 @@ A part of speech is a plain string. A more specific kind is written as `parent.k
 ```
 PartOfSpeech
 ├── noun                (名詞)
-│   ├── noun.common     (名詞 一般)
+│   ├── noun.common     (名詞 普通名詞)
 │   ├── noun.proper     (名詞 固有名詞)
-│   ├── noun.pronoun    (名詞 代名詞)
-│   ├── noun.number     (名詞 数)
-│   └── noun.suru       (名詞 サ変接続)
+│   ├── noun.pronoun    (代名詞)
+│   ├── noun.number     (名詞 数詞)
+│   └── noun.suru       (名詞 普通名詞 サ変可能)
 ├── verb                (動詞)
 ├── adjective
 │   ├── adjective.i     (形容詞)
-│   └── adjective.na    (名詞 形容動詞語幹)
+│   └── adjective.na    (形状詞)
 ├── adverb              (副詞)
 ├── particle            (助詞)
-├── auxiliary           (助動詞)
-├── prefix              (接頭詞)
+├── auxiliary           (助動詞, 形状詞 助動詞語幹)
+├── prefix              (接頭辞)
 ├── adnominal           (連体詞)
 ├── conjunction         (接続詞)
 ├── interjection        (感動詞)
-├── punctuation         (記号)
+├── punctuation         (補助記号, 記号)
 └── other               (anything unmapped)
 ```
 

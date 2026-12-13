@@ -17,8 +17,8 @@ web-ext.config.ts
 # Claude skills
 .claude/skills/
 
-# kuromoji dictionary (copied from node_modules on install)
-public/dict/
+# sudachi dictionary (copied from node_modules on install)
+public/sudachi/
 
 # JMdict (downloaded by `pnpm jmdict`)
 public/jmdict/

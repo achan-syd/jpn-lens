@@ -45,7 +45,7 @@ Built with:
 
 Libraries and data:
 
-- **[kuromoji](https://github.com/patdx/kuromoji.js):** NLP library for Japanese text. Extracts, decomposes and classifies words.
+- **[sudachi](https://github.com/WorksApplications/sudachi.rs):** NLP library for Japanese text, run as WebAssembly through `sudachi-wasm333`. Extracts, decomposes and classifies words.
 - **[JMdict](https://www.edrdg.org/jmdict/j_jmdict.html):** the Japanese-English dictionary data.
 - **[jmdict-simplified](https://github.com/scriptin/jmdict-simplified):** JMdict as JSON, which is what the app loads. `just setup` downloads the build with example sentences.
 - **[Tatoeba](https://tatoeba.org):** where those example sentences come from, in Japanese with English translations.

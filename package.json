@@ -23,12 +23,12 @@
     "test": "vitest run --passWithNoTests",
     "prepare": "husky",
     "jmdict": "bash scripts/download-jmdict.sh",
-    "copy-dict": "mkdir -p public/dict && cp node_modules/@patdx/kuromoji/dict/*.dat.gz public/dict/"
+    "copy-dict": "mkdir -p public/sudachi && cp node_modules/sudachi-wasm333/resources/system.dic public/sudachi/"
   },
   "dependencies": {
-    "@patdx/kuromoji": "^1.0.4",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "sudachi-wasm333": "1.0.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

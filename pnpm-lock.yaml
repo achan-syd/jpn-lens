@@ -185,15 +185,15 @@ importers:
 
   .:
     dependencies:
-      '@patdx/kuromoji':
-        specifier: ^1.0.4
-        version: 1.0.4
       react:
         specifier: ^19.2.4
         version: 19.3.1
       react-dom:
         specifier: ^19.2.4
         version: 19.3.1(react@19.3.1)
+      sudachi-wasm333:
+        specifier: 1.0.4
+        version: 1.0.4
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -497,9 +497,6 @@ packages:
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
-
-  '@patdx/kuromoji@1.0.4':
-    resolution: {integrity: sha512-RyDyFh33XLxbsANNnai2h9LyR8AS1NCkqbO8Ts836g8cCb9XPBHQgzFjkja6PSGH8SKMaPUISIft7l9NUkm2PQ==}
 
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
@@ -2655,6 +2652,9 @@ packages:
   stubborn-utils@1.0.2:
     resolution: {integrity: sha512-zOh9jPYI+xrNOyisSelgym4tolKTJCQd5GBhK0+0xJvcYDcwlOoxF/rnFKQ2KRZknXSG9jWAp66fwP6AxN9STg==}
 
+  sudachi-wasm333@1.0.4:
+    resolution: {integrity: sha512-Krk5qY0VctP7+7XH9S/QTFT/rtntw7tcmN72CwwYcX1jnhaQnNRJ8VyLUNSgDSZ1znm3YmAUioL/aSN4WvKMYA==}
+
   superlock@1.4.14:
     resolution: {integrity: sha512-2T3RH5NTmV20FWCBkX3svOxgjCbKyl1nBnNE3I/qLU+LBvjFQ5JP1JFw4ULhdElwr+/02V5h/nnf04KrtsBuHQ==}
     engines: {node: '>= 14'}
@@ -3364,8 +3364,6 @@ snapshots:
   '@mdn/browser-compat-data@8.1.4': {}
 
   '@oxc-project/types@0.160.0': {}
-
-  '@patdx/kuromoji@1.0.4': {}
 
   '@pinojs/redact@0.4.0': {}
 
@@ -5500,6 +5498,8 @@ snapshots:
       stubborn-utils: 1.0.2
 
   stubborn-utils@1.0.2: {}
+
+  sudachi-wasm333@1.0.4: {}
 
   superlock@1.4.14: {}
 

@@ -25,8 +25,14 @@ export default defineConfig({
   manifest: {
     name: 'jpn-lens',
     permissions: ['contextMenus', 'sidePanel', 'storage'],
+    // sudachi runs as WebAssembly
+    content_security_policy: {
+      extension_pages:
+        "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';",
+    },
   },
   vite: ({mode}) => ({
+    optimizeDeps: {exclude: ['sudachi-wasm333']},
     plugins: [
       tailwindcss(),
       {
