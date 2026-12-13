@@ -1,52 +1,180 @@
 # Architecture
 
-## Data flow
+## Overview
+
+### Workflow
 
 ```mermaid
 flowchart LR
-  A[Content script<br/>watches highlights] -->|text-highlighted message| B[Background worker<br/>detects the language and saves the text]
-  M[Right-click<br/>Lens it] --> B
-  B --> C[(Session storage)]
-  C --> D[Side panel<br/>splits the text into words with kuromoji, shows them, and translates the rebuilt text]
+  subgraph browser [Browser]
+    direction LR
+    subgraph pageBox [Page]
+      page[Web page]
+      content[Content script]
+    end
+
+    background[Background worker]
+
+    subgraph panelBox [Side panel]
+      app[App]
+      display[Display]
+    end
+  end
+
+  subgraph services [Services]
+    decompose[Decompose]
+    translate[Translate]
+    search[Search dictionary]
+  end
+
+  page -->|text selected| content
+  content -->|send text| background
+  background -->|save selection| app
+  app -->|split text| decompose
+  decompose -->|rebuilt text| translate
+  decompose -->|segments| search
+  decompose -->|segments| display
+  translate -->|translation| display
+  search -->|entries| display
+
+  classDef extension fill:#e8f0fe,stroke:#4a6fa5,color:#1f2937
+  classDef ui fill:#fff4e5,stroke:#c28a3d,color:#1f2937
+  classDef service fill:#e6f4ea,stroke:#4f8a5b,color:#1f2937
+  class page,content,background extension
+  class app,display ui
+  class decompose,translate,search service
 ```
 
-The kuromoji dictionary (~17 MB) is copied into `public/dict/` on install and loaded once per open side panel.
+### Components
 
-## Layout
+```mermaid
+classDiagram
+  namespace Browser {
+    class ContentScript {
+      <<page>>
+      +watchHighlights()
+      +sendText(text)
+    }
+    class BackgroundWorker {
+      <<page>>
+      +detectLanguage(text)
+      +saveSelection(text, language)
+    }
+    class SessionStorage {
+      <<page>>
+      +selectedText
+      +language
+    }
+    class App {
+      <<side panel>>
+      +readSelection()
+      +showSelection()
+    }
+    class TranslationCard {
+      <<side panel>>
+      +showSelection(segments)
+      +showTranslation(text)
+    }
+    class TermsCard {
+      <<side panel>>
+      +showEntries(entries)
+    }
+  }
+
+  namespace Services {
+    class Decomposers {
+      +splitText(text) Segment[]
+    }
+    class DictionarySearch {
+      +findEntries(segments) Entry[]
+    }
+    class Translation {
+      +translate(text) string
+    }
+    class Kuromoji {
+      <<library>>
+      +tokenize(text) Token[]
+    }
+    class JMdict {
+      <<library>>
+      +lookUp(word) Entry
+    }
+    class ChromeTranslator {
+      <<library>>
+      +translate(text) string
+    }
+  }
+
+  ContentScript --> BackgroundWorker : text-highlighted message
+  BackgroundWorker --> SessionStorage : save selection
+  App ..> SessionStorage : read selected text
+
+  App *-- TranslationCard : shows translation
+  App *-- TermsCard : shows dictionary entries
+
+  App --> Decomposers : split text
+  App --> DictionarySearch : search terms
+  App --> Translation : translate
+
+  Decomposers --> Kuromoji : tokenize input
+  Kuromoji ..> Decomposers : tokens
+  DictionarySearch --> JMdict : look up word
+  JMdict ..> DictionarySearch : entry
+  Translation --> ChromeTranslator : translate text
+  ChromeTranslator ..> Translation : translation
+```
+
+Solid lines are calls. Dotted lines are data being read or returned. Each service wraps one library.
+
+## Directory Structure
 
 ```
 src/
-├── assets/                 theme.css: Tailwind import and design tokens
-├── config/                 features.ts: which features each mode has; featureFlags.ts: the build-time flags
-├── entrypoints/            WXT wiring and the side panel UI
-│   ├── background/         index.ts wires contextMenus.ts and selectionHandler.ts
-│   ├── content.ts
-│   └── sidepanel/
+├── assets/
+├── config/                 feature flags per build mode
+├── entrypoints/            what Chrome loads
+│   ├── background/         handles highlights and the right-click menu
+│   ├── content.ts          watches for highlighted text
+│   └── sidepanel/          UI display
 │       ├── App.tsx
 │       ├── components/     rendering only
-│       └── hooks/          state and logic for the UI
-├── services/               logic with no React; one folder per feature
+│       │   ├── cards/
+│       │   └── texts/
+│       └── hooks/          state and logic
+│
+├── services/               core logic
 │   ├── languages.ts        the supported languages
-│   ├── decomposers/        splits a selection into words
-│   │   ├── index.ts        public API
-│   │   ├── model/          TextSegment, PartOfSpeech and the rules interface
-│   │   └── languages/      language detection and per-language rules
-│   │       └── japanese/   kuromoji loader, tags and rules
-│   ├── dictionary-search/  JMdict, loaded when the side panel starts
+│   │
+│   ├── decomposers/        tokenization logic
 │   │   ├── index.ts
-│   │   ├── model/          DictionaryEntry, the shape every language shares
-│   │   └── languages/      per-language dictionaries
-│   │       └── japanese/   model/ has JapaneseEntry; providers/jmdict loads JMdict
-│   ├── retrieval/          the highlighted text: save, read, watch
+│   │   ├── model/
+│   │   │   ├── types.ts
+│   │   │   └── partOfSpeech.ts
+│   │   └── languages/
+│   │       └── japanese/
+│   │           ├── kuromojiLoader.ts
+│   │           ├── kuromojiRules.ts
+│   │           └── kuromojiTags.ts
+│   │
+│   ├── dictionary-search/  dictionary search logic
 │   │   ├── index.ts
-│   │   ├── model/          the SelectedText type
-│   │   └── storage/        saves and reads the selection
-│   └── translation/        Japanese to English
+│   │   ├── model/
+│   │   │   └── types.ts
+│   │   └── languages/
+│   │       └── japanese/
+│   │           ├── model/
+│   │           └── providers/
+│   │               └── jmdict/
+│   │
+│   ├── retrieval/          saves and reads the highlighted text
+│   │   ├── index.ts
+│   │   ├── model/
+│   │   └── storage/
+│   │
+│   └── translation/        translation logic
 │       ├── index.ts
-│       ├── model/          the Translation type
+│       ├── model/
 │       └── providers/      Chrome's built-in translator
-└── utils/
-    └── messaging.ts        messages between content script and background
+│
+└── utils/                  messaging between content script and background
 ```
-
-Boundaries are enforced by ESLint: code outside a service imports only its `index.ts`, and components import only types from services.
