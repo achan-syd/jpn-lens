@@ -14,7 +14,7 @@ setup: && install jmdict
 install:
     pnpm install
 
-# Download the English JMdict, if missing or outdated
+# Download the English JMdict and its example sentences, if missing or outdated
 jmdict:
     pnpm jmdict
 
