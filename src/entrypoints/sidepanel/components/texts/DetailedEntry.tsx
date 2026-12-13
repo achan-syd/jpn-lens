@@ -3,6 +3,7 @@ import type {
   DictionaryEntry,
   Example as ExampleSentence,
 } from '@/services/dictionary-search';
+import {useReadingPairs} from '../../hooks/useReadingPairs';
 import {ReadingText} from './ReadingText';
 
 type DetailedEntryProperties = {
@@ -20,7 +21,7 @@ export function DetailedEntry({entry}: DetailedEntryProperties) {
         {entry.senses.map((sense, index) => (
           <li key={index}>
             {sense.meanings.join('; ')}
-            <Example example={sense.examples[0]} />
+            {sense.examples[0] && <Example example={sense.examples[0]} />}
           </li>
         ))}
       </ol>
@@ -29,18 +30,21 @@ export function DetailedEntry({entry}: DetailedEntryProperties) {
 }
 
 type ExampleProperties = {
-  example: ExampleSentence | undefined;
+  example: ExampleSentence;
 };
 
-/** The sentence with its translation below; nothing if the sense has none. */
+/** The sentence with readings above kanji, and its translation below. */
 function Example({example}: ExampleProperties) {
-  if (example === undefined) return null;
+  const readingPairs = useReadingPairs(example.text);
   return (
-    <p className="term-example">
-      {example.text}
-      <br />
-      {example.translation}
-    </p>
+    <div className="term-example">
+      {readingPairs.length === 0 ? (
+        <p>{example.text}</p>
+      ) : (
+        <ReadingText readingPairs={readingPairs} />
+      )}
+      <p>{example.translation}</p>
+    </div>
   );
 }
 
