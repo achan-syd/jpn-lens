@@ -40,7 +40,10 @@ export default function App() {
             )}
             translatedText={<TranslatedText translation={passageTranslation} />}
           />
-          <TermsCard entries={dictionaryEntries} />
+          <TermsCard
+            entries={dictionaryEntries}
+            isDetailed={decomposedPassage.length === 1}
+          />
         </>
       )}
     </main>
