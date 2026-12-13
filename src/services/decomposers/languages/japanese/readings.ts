@@ -7,7 +7,7 @@ const KATAKANA_LETTER = /[ァ-ヶ]/g;
 /** Hiragana sits 0x60 code points before katakana, e.g. タ → た. */
 const KATAKANA_TO_HIRAGANA_OFFSET = 0x60;
 
-/** Split a word into parts with readings over kanji only, e.g. 報告する → 報告(ほうこく) + する. Takes a katakana reading. */
+/** Split a word into reading pairs with readings over kanji only, e.g. 報告する → 報告(ほうこく) + する. Takes a katakana reading. */
 export function addFurigana(text: string, reading: string): ReadingPair[] {
   if (!containsKanji(text)) return [{text, reading: null}];
   return splitFurigana(text, toHiragana(reading));

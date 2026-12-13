@@ -7,5 +7,7 @@ type DecomposedTextProperties = {
 
 /** The selection's words, with readings above kanji. */
 export function DecomposedText({words}: DecomposedTextProperties) {
-  return <ReadingText parts={words.flatMap(word => word.parts)} />;
+  return (
+    <ReadingText readingPairs={words.flatMap(word => word.readingPairs)} />
+  );
 }

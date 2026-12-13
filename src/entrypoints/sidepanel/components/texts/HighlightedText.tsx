@@ -1,5 +1,5 @@
 import type {PartOfSpeech, Word} from '@/services/decomposers';
-import {ReadingParts} from './ReadingText';
+import {ReadingPairs} from './ReadingText';
 
 type HighlightScheme = 'none' | 'byPosition' | 'byPartOfSpeech';
 
@@ -11,6 +11,7 @@ const NO_HIGHLIGHT = '';
 /** Full class names, so Tailwind can find them. */
 const PART_OF_SPEECH_CLASSES: Record<PartOfSpeech, string> = {
   noun: 'bg-blue-200',
+  compoundNoun: 'bg-violet-200',
   properNoun: 'bg-sky-200 border-b-2 border-sky-500',
   pronoun: 'bg-cyan-200',
   verb: 'bg-green-200',
@@ -51,7 +52,7 @@ export function HighlightedText({words}: HighlightedTextProperties) {
           key={index}
           className={`rounded-sm ${toHighlightClass(word, index)}`}
         >
-          <ReadingParts parts={word.parts} />
+          <ReadingPairs readingPairs={word.readingPairs} />
         </span>
       ))}
     </p>

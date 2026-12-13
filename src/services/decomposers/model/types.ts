@@ -1,6 +1,7 @@
 /** Broad word types shared by all languages. */
 export type PartOfSpeech =
   | 'noun'
+  | 'compoundNoun'
   | 'properNoun'
   | 'pronoun'
   | 'verb'
@@ -26,8 +27,14 @@ export type ReadingPair = {
 export type Word = {
   readonly text: string;
   readonly dictionaryForm: string;
-  readonly parts: readonly ReadingPair[];
+  readonly readingPairs: readonly ReadingPair[];
   readonly partOfSpeech: PartOfSpeech;
+};
+
+/** A word made of several words, e.g. 総合情報サイト; a component can be a compound too. */
+export type CompoundNoun = Word & {
+  readonly partOfSpeech: 'compoundNoun';
+  readonly components: readonly Word[];
 };
 
 /** The text rules of one language. Each language provides its own. */

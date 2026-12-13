@@ -15,16 +15,24 @@
  * │           ├── formsSuruVerb
  * │           └── formsCompoundNoun
  * └── toWord
- *     ├── findStemIndex (uses isGrammarEnding)
- *     ├── joinText
- *     ├── toDictionaryForm
- *     ├── joinReading
- *     │   └── toTokenReading
- *     └── addFurigana (readings.ts)
+ *     ├── toPlainWord
+ *     │   ├── findStemIndex (uses isGrammarEnding)
+ *     │   ├── toWordPartOfSpeech
+ *     │   ├── joinText
+ *     │   ├── toDictionaryForm
+ *     │   ├── joinReading
+ *     │   │   └── toTokenReading
+ *     │   └── addFurigana (readings.ts)
+ *     └── toCompoundNoun (calls toWord for each token)
  * ```
  */
 
-import type {LanguageTextRules, Word} from '../../model/types';
+import type {
+  CompoundNoun,
+  LanguageTextRules,
+  PartOfSpeech,
+  Word,
+} from '../../model/types';
 import {TAG, toPartOfSpeech, type Token} from './kuromojiTags';
 import {addFurigana} from './readings';
 
@@ -34,7 +42,7 @@ export interface JapaneseTokenizer {
 }
 
 /** The verb する, "to do", which turns nouns like 勉強 into verbs. */
-const SURU_VERB = 'する';
+export const SURU_VERB = 'する';
 
 /** What kuromoji writes when it doesn't know a value, e.g. an unknown word's reading. */
 const KUROMOJI_PLACEHOLDER = '*';
@@ -120,8 +128,26 @@ function formsCompoundNoun(token: Token, previousToken: Token): boolean {
   return token.pos === TAG.noun && previousToken.pos === TAG.noun;
 }
 
-/** Turn one word's tokens into a Word, e.g. 食べました → 食べる, verb. */
+/** Turn one word's tokens into a Word; a compound noun also gets its components. */
 function toWord(tokens: Token[]): Word {
+  const word = toPlainWord(tokens);
+  if (word.partOfSpeech !== 'compoundNoun') return word;
+  return toCompoundNoun(word, tokens);
+}
+
+/** A compound noun with one component per token, e.g. 総合 + 情報 + サイト. */
+function toCompoundNoun(word: Word, tokens: Token[]): CompoundNoun {
+  const components = tokens.map(token => toWord([token]));
+  return {
+    ...word,
+    partOfSpeech: 'compoundNoun',
+    readingPairs: components.flatMap(component => component.readingPairs),
+    components,
+  };
+}
+
+/** Turn one word's tokens into a Word, e.g. 食べました → 食べる, verb. */
+function toPlainWord(tokens: Token[]): Word {
   const stemIndex = findStemIndex(tokens);
   const stem = tokens[stemIndex];
   if (!stem) throw new Error('A word needs at least one token');
@@ -131,9 +157,17 @@ function toWord(tokens: Token[]): Word {
   return {
     text,
     dictionaryForm: joinText(tokensBeforeStem) + toDictionaryForm(stem),
-    parts: addFurigana(text, joinReading(tokens)),
-    partOfSpeech: toPartOfSpeech(stem),
+    readingPairs: addFurigana(text, joinReading(tokens)),
+    partOfSpeech: toWordPartOfSpeech(tokens, stem),
   };
+}
+
+/** The stem's part of speech; a word of several nouns is a compound noun. */
+function toWordPartOfSpeech(tokens: Token[], stem: Token): PartOfSpeech {
+  const partOfSpeech = toPartOfSpeech(stem);
+  const nounCount = tokens.filter(token => token.pos === TAG.noun).length;
+  const isCompound = partOfSpeech === 'noun' && nounCount > 1;
+  return isCompound ? 'compoundNoun' : partOfSpeech;
 }
 
 /** The last token that carries meaning, e.g. 食べ in 食べました. */
