@@ -1,5 +1,8 @@
 import type {ReadingPair} from '@/services/decomposers';
-import type {DictionaryEntry} from '@/services/dictionary-search';
+import type {
+  DictionaryEntry,
+  Example as ExampleSentence,
+} from '@/services/dictionary-search';
 import {ReadingText} from './ReadingText';
 
 type DetailedEntryProperties = {
@@ -15,10 +18,29 @@ export function DetailedEntry({entry}: DetailedEntryProperties) {
       </div>
       <ol className="term-definitions">
         {entry.senses.map((sense, index) => (
-          <li key={index}>{sense.meanings.join('; ')}</li>
+          <li key={index}>
+            {sense.meanings.join('; ')}
+            <Example example={sense.examples[0]} />
+          </li>
         ))}
       </ol>
     </div>
+  );
+}
+
+type ExampleProperties = {
+  example: ExampleSentence | undefined;
+};
+
+/** The sentence with its translation below; nothing if the sense has none. */
+function Example({example}: ExampleProperties) {
+  if (example === undefined) return null;
+  return (
+    <p className="term-example">
+      {example.text}
+      <br />
+      {example.translation}
+    </p>
   );
 }
 

@@ -91,3 +91,8 @@
 @utility term-definitions {
   @apply mt-2 list-decimal space-y-1 pl-5 text-base;
 }
+
+/* An example sentence under a definition. */
+@utility term-example {
+  @apply mt-1 text-sm text-muted;
+}
