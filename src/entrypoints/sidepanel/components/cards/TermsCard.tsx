@@ -5,7 +5,6 @@ type TermsCardProperties = {
   entries: readonly DictionaryEntry[];
 };
 
-/** A card listing dictionary terms. */
 export function TermsCard({entries}: TermsCardProperties) {
   return (
     <div className="terms-card">

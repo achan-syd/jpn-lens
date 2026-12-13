@@ -40,7 +40,6 @@ export function HighlightedText({segments}: HighlightedTextProperties) {
   );
 }
 
-/** The background class of a segment. */
 function toHighlightClass(segment: TextSegment, index: number): string {
   switch (HIGHLIGHT_SCHEME) {
     case 'none':

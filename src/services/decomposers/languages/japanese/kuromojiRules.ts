@@ -51,7 +51,6 @@ const KUROMOJI_PLACEHOLDER = '*';
 export class KuromojiJapaneseRules implements LanguageTextRules {
   constructor(private readonly tokenizer: JapaneseTokenizer) {}
 
-  /** Split text into segments, in order. */
   decompose(text: string): TextSegment[] {
     const tokens = this.tokenizer.tokenize(text);
     return groupTokensBySegment(tokens).map(toTextSegment);
@@ -176,7 +175,6 @@ function findStemIndex(tokens: Token[]): number {
   return Math.max(lastStemIndex, 0); // only endings, e.g. ます alone
 }
 
-/** The tokens' text as it appears on the page. */
 function joinText(tokens: Token[]): string {
   return tokens.map(token => token.surface_form).join('');
 }

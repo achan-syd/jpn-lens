@@ -7,7 +7,6 @@ import {
 
 const NO_HIGHLIGHT = '';
 
-/** Full class names, so Tailwind can find them. A kind without its own class uses its parent's. */
 const PART_OF_SPEECH_CLASSES: Partial<Record<PartOfSpeech, string>> = {
   noun: 'bg-blue-200',
   'noun.proper': 'bg-sky-200 border-b-2 border-sky-500',
@@ -27,7 +26,6 @@ const PART_OF_SPEECH_CLASSES: Partial<Record<PartOfSpeech, string>> = {
 
 const COMPOUND_CLASS = 'bg-violet-200';
 
-/** The class of the segment's part of speech, or violet if it is a compound. */
 export function toPartOfSpeechClass(segment: TextSegment): string {
   if (isCompound(segment)) return COMPOUND_CLASS;
   const {partOfSpeech} = segment;
