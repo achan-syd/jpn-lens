@@ -81,3 +81,13 @@
 @utility term-meaning {
   @apply text-base;
 }
+
+/* Bigger than term-word; used when a single word is shown in full. */
+@utility term-word-detailed {
+  @apply text-2xl;
+}
+
+/* Every definition of a word, numbered. */
+@utility term-definitions {
+  @apply mt-2 list-decimal space-y-1 pl-5 text-base;
+}
