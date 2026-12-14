@@ -23,11 +23,37 @@ function loadTranslator(): Promise<Translator> {
     throw new Error('This browser has no built-in translator.');
   }
 
-  translatorPromise ??= Translator.create(LANGUAGE_PAIR).catch(
-    (error: unknown) => {
-      translatorPromise = undefined; // allow a retry
-      throw error;
-    },
-  );
+  // PATCH: was Translator.create(LANGUAGE_PAIR)
+  translatorPromise ??= createAfterGesture().catch((error: unknown) => {
+    translatorPromise = undefined; // allow a retry
+    throw error;
+  });
   return translatorPromise;
+}
+
+// PATCH: temporary patch, backlog for cleaner solution - required user click on page to download language pack
+
+async function createAfterGesture(): Promise<Translator> {
+  const availability = await Translator.availability(LANGUAGE_PAIR);
+  if (availability === 'downloadable' || availability === 'downloading') {
+    await waitForUserGesture();
+  }
+  return Translator.create(LANGUAGE_PAIR);
+}
+
+/** Wait for the next click or keypress in the panel. */
+function waitForUserGesture(): Promise<void> {
+  if (navigator.userActivation.isActive) return Promise.resolve();
+  return new Promise(resolve => {
+    const events = ['pointerdown', 'keydown'];
+    const done = () => {
+      events.forEach(event => {
+        removeEventListener(event, done);
+      });
+      resolve();
+    };
+    events.forEach(event => {
+      addEventListener(event, done);
+    });
+  });
 }

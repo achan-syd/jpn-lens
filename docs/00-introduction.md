@@ -21,11 +21,12 @@ All commands (run `just` on its own to list them):
 
 ```sh
 just setup      # set up everything needed for development
-just install    # install dependencies
+just deps       # install dependencies
 just jmdict     # download the English dictionary, if missing or outdated
 just dev        # run in dev mode with hot reload
 just dev-stage  # run in staging mode, with the staging features on
 just build      # production build
+just install    # build, then open Chrome's extensions page to load it
 just zip        # zip the build for the Web Store
 just compile    # type check
 just lint       # lint
@@ -49,8 +50,8 @@ Libraries and data:
 
 - **[kuromoji](https://github.com/patdx/kuromoji.js):** NLP library for Japanese text. Extracts, decomposes and classifies words.
 - **[JMdict](https://www.edrdg.org/jmdict/j_jmdict.html):** the Japanese-English dictionary data.
-- **[jmdict-simplified](https://github.com/scriptin/jmdict-simplified):** JMdict as JSON, which is what the app loads. `just setup` downloads the build with example sentences.
-- **[Tatoeba](https://tatoeba.org):** where those example sentences come from, in Japanese with English translations.
+- **[jmdict-simplified](https://github.com/scriptin/jmdict-simplified):** JMdict as JSON, linked to example sentences.
+- **[Tatoeba](https://tatoeba.org):** example sentence database.
 
 Chrome's built-in translator handles translation, so there's nothing to install for it.
 
