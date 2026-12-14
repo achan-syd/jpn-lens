@@ -3,7 +3,7 @@ default:
     @just --list
 
 # Set up everything needed for development
-setup: && install jmdict
+setup: && deps jmdict
     #!/usr/bin/env bash
     set -euo pipefail
     for tool in node pnpm; do
@@ -11,7 +11,7 @@ setup: && install jmdict
     done
 
 # Install dependencies
-install:
+deps:
     pnpm install
 
 # Download the English JMdict with example sentences, if missing or outdated
@@ -29,6 +29,10 @@ dev-stage:
 # Production build
 build:
     pnpm build
+
+# Build and open Chrome's extensions page; load .output/chrome-mv3 once, then reload it after each install
+install: build
+    open -a "Google Chrome" chrome://extensions
 
 # Zip the build for the Web Store
 zip:
