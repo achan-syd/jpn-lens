@@ -12,9 +12,12 @@ const LANGUAGE_PAIR = {
 let translatorPromise: Promise<Translator> | undefined;
 
 /** Translate with Chrome's built-in translator. */
-export async function translateText(text: string): Promise<string> {
+export async function translateText(
+  text: string,
+  signal?: AbortSignal,
+): Promise<string> {
   const translator = await loadTranslator();
-  return translator.translate(text);
+  return translator.translate(text, {signal});
 }
 
 /** Create the translator on first use, then reuse it. */
