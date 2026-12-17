@@ -17,16 +17,18 @@ export function useTranslation(
 
   useEffect(() => {
     if (text === '') return;
-    let isOutdated = false;
+    const controller = new AbortController();
 
     async function showTranslation(): Promise<void> {
-      const translation = await translate(text);
-      if (!isOutdated) setResult({sourceText: text, translation});
+      const translation = await translate(text, controller.signal);
+      if (!controller.signal.aborted) {
+        setResult({sourceText: text, translation});
+      }
     }
     void showTranslation();
 
     return () => {
-      isOutdated = true;
+      controller.abort();
     };
   }, [text]);
 
@@ -35,10 +37,14 @@ export function useTranslation(
   return result.sourceText === text ? result.translation : LOADING;
 }
 
-async function translate(text: string): Promise<Translation> {
+async function translate(
+  text: string,
+  signal: AbortSignal,
+): Promise<Translation> {
   try {
-    return {status: 'done', text: await translateText(text)};
+    return {status: 'done', text: await translateText(text, signal)};
   } catch (error) {
+    if (signal.aborted) return LOADING;
     console.warn('jpn-lens: could not translate the selection', error);
     const message = error instanceof Error ? error.message : String(error);
     return {status: 'error', message};
