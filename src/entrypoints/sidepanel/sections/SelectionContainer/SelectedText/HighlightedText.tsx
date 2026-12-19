@@ -1,5 +1,5 @@
 import type {TextSegment} from '@/services/decomposers';
-import {toPartOfSpeechClass} from '@/entrypoints/sidepanel/hooks/partOfSpeechClass';
+import {toPartOfSpeechColors} from '@/entrypoints/sidepanel/hooks/partOfSpeechColors';
 import {ReadingPairs} from '@/entrypoints/sidepanel/ui/ReadingText/ReadingText';
 
 type HighlightScheme = 'none' | 'byPosition' | 'byPartOfSpeech';
@@ -47,6 +47,6 @@ function toHighlightClass(segment: TextSegment, index: number): string {
     case 'byPosition':
       return POSITION_CLASSES[index % POSITION_CLASSES.length] ?? NO_HIGHLIGHT;
     case 'byPartOfSpeech':
-      return toPartOfSpeechClass(segment);
+      return toPartOfSpeechColors(segment);
   }
 }
