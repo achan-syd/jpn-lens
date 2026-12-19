@@ -25,7 +25,7 @@ just deps       # install dependencies
 just jmdict     # download the English dictionary, if missing or outdated
 just jlpt       # download the JLPT levels, if missing or outdated
 just dev        # run in dev mode with hot reload
-just dev-stage  # run in staging mode, with the staging features on
+just stage      # run in staging mode, with the staging features on
 just build      # production build
 just install    # build, then open Chrome's extensions page to load it
 just zip        # zip the build for the Web Store
