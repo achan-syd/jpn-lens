@@ -44,7 +44,7 @@ export default function App() {
           />
           <TermsCard
             entries={dictionaryEntries}
-            isDetailed={decomposedPassage.length === 1}
+            isFull={decomposedPassage.length === 1}
           />
         </>
       )}
