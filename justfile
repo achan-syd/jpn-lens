@@ -6,7 +6,7 @@ default:
 setup: && deps jmdict jlpt
     #!/usr/bin/env bash
     set -euo pipefail
-    for tool in node pnpm; do
+    for tool in node pnpm shellcheck; do
         command -v "$tool" >/dev/null || brew install "$tool"
     done
 
@@ -27,7 +27,7 @@ dev:
     pnpm dev
 
 # Run in staging mode: the features staging turns on
-dev-stage:
+stage:
     pnpm dev:stage
 
 # Production build

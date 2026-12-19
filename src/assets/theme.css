@@ -3,13 +3,12 @@
 /* Design tokens. Components use semantic classes (bg-surface, text-muted),
    so restyling the UI means editing these values. */
 @theme {
-  --color-surface: #ffffff;
+  --color-surface: #fff;
   --color-surface-muted: #f5f5f4;
   --color-border: #e7e5e4;
   --color-text: #1c1917;
   --color-muted: #78716c;
   --color-accent: #4f46e5;
-
   --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-card: 0.75rem;
 
@@ -41,15 +40,18 @@
   position: relative;
   display: inline-block;
   line-height: 1;
+
   --reading-width: calc(var(--reading-length) * var(--text-reading));
   --kanji-width: calc(var(--kanji-length) * 1em);
   --overflow: max(0em, var(--reading-width) - var(--kanji-width));
+
   padding-inline: calc(var(--overflow) / 2);
 }
 
 /* The reading, always the same size, centered over the kanji. */
 @utility kanji-reading {
   @apply text-muted;
+
   position: absolute;
   bottom: calc(100% + var(--reading-gap));
   left: 50%;
