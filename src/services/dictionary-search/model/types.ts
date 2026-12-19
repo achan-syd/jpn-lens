@@ -20,6 +20,8 @@ export type DictionaryEntry = {
   readonly term: string;
   /** How it's read, e.g. べんきょう; null when written as read. */
   readonly reading: string | null;
+  /** Marked as common in the dictionary. */
+  readonly isCommon: boolean;
   readonly senses: readonly Sense[];
 };
 

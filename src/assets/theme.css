@@ -87,6 +87,11 @@
   @apply text-2xl;
 }
 
+/* A label under the word, e.g. "Common word". */
+@utility term-badge {
+  @apply mt-2 inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-px text-xs font-medium text-muted;
+}
+
 /* Every definition of a word, numbered. */
 @utility term-definitions {
   @apply mt-2 list-decimal space-y-1 pl-5 text-base;

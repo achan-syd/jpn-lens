@@ -23,6 +23,13 @@ function isCommon(entry: JmdictWord): boolean {
   return toSpellings(entry).some(spelling => spelling.common);
 }
 
+/** Is this spelling common, not just another spelling of the entry? */
+function isWordCommon(entry: JmdictWord, word: string): boolean {
+  return toSpellings(entry).some(
+    spelling => spelling.text === word && spelling.common,
+  );
+}
+
 function toSpellings(entry: JmdictWord) {
   return [...entry.kanji, ...entry.kana];
 }
@@ -38,7 +45,7 @@ function toEntry(entry: JmdictWord, word: string): JapaneseEntry {
       partsOfSpeech: sense.partOfSpeech,
       examples: sense.examples.flatMap(toExample),
     })),
-    isCommon: isCommon(entry),
+    isCommon: isWordCommon(entry, word),
   };
 }
 

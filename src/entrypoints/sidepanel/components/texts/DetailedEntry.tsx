@@ -10,13 +10,14 @@ type DetailedEntryProperties = {
   entry: DictionaryEntry;
 };
 
-/** The whole entry: the word with its reading, then every definition. */
+/** The whole entry: the word, a common badge, then every definition. */
 export function DetailedEntry({entry}: DetailedEntryProperties) {
   return (
     <div>
       <div className="term-word-detailed">
         <ReadingText readingPairs={toReadingPairs(entry)} />
       </div>
+      {entry.isCommon && <p className="term-badge">Common word</p>}
       <ol className="term-definitions">
         {entry.senses.map((sense, index) => (
           <li key={index}>
