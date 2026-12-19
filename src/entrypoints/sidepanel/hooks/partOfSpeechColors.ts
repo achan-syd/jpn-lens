@@ -7,7 +7,7 @@ import {
 
 const NO_HIGHLIGHT = '';
 
-const PART_OF_SPEECH_CLASSES: Partial<Record<PartOfSpeech, string>> = {
+const PART_OF_SPEECH_COLORS: Partial<Record<PartOfSpeech, string>> = {
   noun: 'bg-blue-200',
   'noun.proper': 'bg-sky-200 border-b-2 border-sky-500',
   'noun.pronoun': 'bg-cyan-200',
@@ -24,14 +24,14 @@ const PART_OF_SPEECH_CLASSES: Partial<Record<PartOfSpeech, string>> = {
   punctuation: 'bg-gray-200',
 };
 
-const COMPOUND_CLASS = 'bg-violet-200';
+const COMPOUND_COLOR = 'bg-violet-200';
 
-export function toPartOfSpeechClass(segment: TextSegment): string {
-  if (isCompound(segment)) return COMPOUND_CLASS;
+export function toPartOfSpeechColors(segment: TextSegment): string {
+  if (isCompound(segment)) return COMPOUND_COLOR;
   const {partOfSpeech} = segment;
   return (
-    PART_OF_SPEECH_CLASSES[partOfSpeech] ??
-    PART_OF_SPEECH_CLASSES[toParent(partOfSpeech)] ??
+    PART_OF_SPEECH_COLORS[partOfSpeech] ??
+    PART_OF_SPEECH_COLORS[toParent(partOfSpeech)] ??
     NO_HIGHLIGHT
   );
 }

@@ -4,9 +4,9 @@ import type {
   Example as ExampleSentence,
   JapaneseEntry,
 } from '@/services/dictionary-search';
-import {toJlptLevelClass} from '../../hooks/jlptLevelClass';
-import {useReadingPairs} from '../../hooks/useReadingPairs';
-import {ReadingText} from './ReadingText';
+import {toJlptLevelColors} from '@/entrypoints/sidepanel/hooks/jlptLevelColors';
+import {useReadingPairs} from '@/entrypoints/sidepanel/hooks/useReadingPairs';
+import {ReadingText} from '@/entrypoints/sidepanel/ui/ReadingText/ReadingText';
 
 type DetailedEntryProperties = {
   entry: DictionaryEntry;
@@ -47,7 +47,7 @@ function Badges({entry}: BadgesProperties) {
         <span className="term-badge term-badge-common">Common Word</span>
       )}
       {jlptLevel !== null && (
-        <span className={`term-badge ${toJlptLevelClass(jlptLevel)}`}>
+        <span className={`term-badge ${toJlptLevelColors(jlptLevel)}`}>
           JLPT N{jlptLevel}
         </span>
       )}

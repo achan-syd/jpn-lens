@@ -1,5 +1,5 @@
 import type {DictionaryEntry} from '@/services/dictionary-search';
-import {DetailedEntry} from './DetailedEntry';
+import {DetailedEntry} from '../DetailedEntry/DetailedEntry';
 
 type FullEntryProperties = {
   entry: DictionaryEntry;
