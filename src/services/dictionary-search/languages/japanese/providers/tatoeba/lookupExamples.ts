@@ -1,5 +1,9 @@
-import type {DictionaryEntry, Example} from '../../../../model/types';
-import type {ExampleOrder, LookupOptions} from './tatoebaTypes';
+import type {
+  DictionaryEntry,
+  Example,
+  ExampleOrder,
+  LookupOptions,
+} from '../../../../model/types';
 import {loadCorpus} from './loadCorpus';
 
 const DEFAULT_LIMIT = 10;

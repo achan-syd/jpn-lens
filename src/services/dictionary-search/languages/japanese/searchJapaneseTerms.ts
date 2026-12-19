@@ -1,5 +1,9 @@
 import type {DictionaryEntry, LanguageSearch} from '../../model/types';
 import {lookupWord} from './providers/jmdict/lookupWord';
+import {
+  countExamples,
+  lookupExamples,
+} from './providers/tatoeba/lookupExamples';
 import {DO_NOT_SEARCH} from './searchConfig';
 import {
   SURU_VERB,
@@ -8,9 +12,11 @@ import {
   type TextSegment,
 } from '@/services/decomposers';
 
-/** The Japanese search, using JMdict. */
+/** The Japanese search: words from JMdict, example sentences from Tatoeba. */
 export const searchJapaneseTerms: LanguageSearch = {
   searchTerms: searchSegments,
+  lookupExamples,
+  countExamples,
 };
 
 async function searchSegments(

@@ -8,11 +8,3 @@ export type Corpus = {
   readonly sentences: Sentences;
   readonly index: SentenceIndex;
 };
-
-export type ExampleOrder = 'shortest' | 'longest';
-
-export type LookupOptions = {
-  readonly offset?: number;
-  readonly limit?: number;
-  readonly order?: ExampleOrder;
-};
