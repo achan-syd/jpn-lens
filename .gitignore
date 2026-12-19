@@ -23,6 +23,9 @@ public/dict/
 # JMdict (downloaded by `pnpm jmdict`)
 public/jmdict/
 
+# JLPT levels (downloaded by `pnpm jlpt`)
+public/jlpt/
+
 # Playwright
 test-results/
 playwright-report/

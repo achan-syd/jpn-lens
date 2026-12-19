@@ -87,6 +87,21 @@
   @apply text-2xl;
 }
 
+/* The labels under a word. */
+@utility term-badges {
+  @apply mt-2 flex flex-wrap gap-1.5;
+}
+
+/* One label, the same width as the others; colors come from the component. */
+@utility term-badge {
+  @apply w-24 rounded-sm border py-px text-center text-xs font-medium;
+}
+
+/* The neutral label; JLPT labels get their colors from the component. */
+@utility term-badge-common {
+  @apply border-border bg-surface-muted text-muted;
+}
+
 /* Every definition of a word, numbered. */
 @utility term-definitions {
   @apply mt-2 list-decimal space-y-1 pl-5 text-base;

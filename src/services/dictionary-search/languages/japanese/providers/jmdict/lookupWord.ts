@@ -1,6 +1,7 @@
 import type {JapaneseEntry} from '../../model/types';
 import type {Example} from '../../../../model/types';
 import type {JmdictExample, JmdictWord} from './jmdictTypes';
+import {matchJlptLevel} from '../jlpt/matchJlptLevel';
 import {loadDictionary} from './loadDictionary';
 
 const ALL_KANJI = '*';
@@ -23,11 +24,21 @@ function isCommon(entry: JmdictWord): boolean {
   return toSpellings(entry).some(spelling => spelling.common);
 }
 
+/** Is this spelling common, not just another spelling of the entry? */
+function isWordCommon(entry: JmdictWord, word: string): boolean {
+  return toSpellings(entry).some(
+    spelling => spelling.text === word && spelling.common,
+  );
+}
+
 function toSpellings(entry: JmdictWord) {
   return [...entry.kanji, ...entry.kana];
 }
 
-function toEntry(entry: JmdictWord, word: string): JapaneseEntry {
+async function toEntry(
+  entry: JmdictWord,
+  word: string,
+): Promise<JapaneseEntry> {
   const reading = findReading(entry, word);
   return {
     id: entry.id,
@@ -38,7 +49,8 @@ function toEntry(entry: JmdictWord, word: string): JapaneseEntry {
       partsOfSpeech: sense.partOfSpeech,
       examples: sense.examples.flatMap(toExample),
     })),
-    isCommon: isCommon(entry),
+    isCommon: isWordCommon(entry, word),
+    jlptLevel: await matchJlptLevel(word, reading),
   };
 }
 

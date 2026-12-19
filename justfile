@@ -3,7 +3,7 @@ default:
     @just --list
 
 # Set up everything needed for development
-setup: && deps jmdict
+setup: && deps jmdict jlpt
     #!/usr/bin/env bash
     set -euo pipefail
     for tool in node pnpm; do
@@ -17,6 +17,10 @@ deps:
 # Download the English JMdict with example sentences, if missing or outdated
 jmdict:
     pnpm jmdict
+
+# Download the JLPT vocabulary levels, if missing or outdated
+jlpt:
+    pnpm jlpt
 
 # Run in dev mode with hot reload
 dev:
