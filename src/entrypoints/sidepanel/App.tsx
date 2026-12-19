@@ -1,11 +1,11 @@
 import type {TextSegment} from '@/services/decomposers';
 import {HIGHLIGHT_DECOMPOSITION} from '@/config/featureFlags';
-import {DecomposedText} from './components/texts/DecomposedText';
-import {HighlightedText} from './components/texts/HighlightedText';
-import {PlainSelectedText} from './components/texts/PlainSelectedText';
-import {TranslatedText} from './components/texts/TranslatedText';
-import {TermsCard} from './components/cards/TermsCard';
-import {TranslationCard} from './components/cards/TranslationCard';
+import {DecomposedText} from './sections/SelectionContainer/SelectedText/DecomposedText';
+import {HighlightedText} from './sections/SelectionContainer/SelectedText/HighlightedText';
+import {PlainSelectedText} from './sections/SelectionContainer/SelectedText/PlainSelectedText';
+import {TranslatedText} from './sections/SelectionContainer/Translation/TranslatedText';
+import {DictionaryContainer} from './sections/DictionaryContainer/DictionaryContainer';
+import {SelectionContainer} from './sections/SelectionContainer/SelectionContainer';
 import {useDecomposition} from './hooks/useDecomposition';
 import {useLogDecomposition} from './hooks/useLogDecomposition';
 import {useSelectedText} from './hooks/useSelectedText';
@@ -35,14 +35,14 @@ export default function App() {
         <p className="text-muted">{EMPTY_STATE_HINT}</p>
       ) : (
         <>
-          <TranslationCard
+          <SelectionContainer
             selectedText={toSelectionElement(
               selectedText.text,
               decomposedPassage,
             )}
             translatedText={<TranslatedText translation={passageTranslation} />}
           />
-          <TermsCard
+          <DictionaryContainer
             entries={dictionaryEntries}
             isFull={decomposedPassage.length === 1}
           />

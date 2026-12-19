@@ -1,6 +1,6 @@
 import type {TextSegment} from '@/services/decomposers';
-import {toPartOfSpeechClass} from '../../hooks/partOfSpeechClass';
-import {ReadingPairs} from './ReadingText';
+import {toPartOfSpeechClass} from '@/entrypoints/sidepanel/hooks/partOfSpeechClass';
+import {ReadingPairs} from '@/entrypoints/sidepanel/ui/ReadingText/ReadingText';
 
 type HighlightScheme = 'none' | 'byPosition' | 'byPartOfSpeech';
 

@@ -1,6 +1,6 @@
 import type {ReadingPair} from '@/services/decomposers';
 import type {DictionaryEntry} from '@/services/dictionary-search';
-import {ReadingText} from './ReadingText';
+import {ReadingText} from '@/entrypoints/sidepanel/ui/ReadingText/ReadingText';
 
 type CompactEntryProperties = {
   entry: DictionaryEntry;

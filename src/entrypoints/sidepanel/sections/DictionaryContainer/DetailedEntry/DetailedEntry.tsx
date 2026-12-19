@@ -4,9 +4,9 @@ import type {
   Example as ExampleSentence,
   JapaneseEntry,
 } from '@/services/dictionary-search';
-import {toJlptLevelClass} from '../../hooks/jlptLevelClass';
-import {useReadingPairs} from '../../hooks/useReadingPairs';
-import {ReadingText} from './ReadingText';
+import {toJlptLevelClass} from '@/entrypoints/sidepanel/hooks/jlptLevelClass';
+import {useReadingPairs} from '@/entrypoints/sidepanel/hooks/useReadingPairs';
+import {ReadingText} from '@/entrypoints/sidepanel/ui/ReadingText/ReadingText';
 
 type DetailedEntryProperties = {
   entry: DictionaryEntry;

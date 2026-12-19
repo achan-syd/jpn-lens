@@ -71,12 +71,12 @@ classDiagram
       +readSelection()
       +showSelection()
     }
-    class TranslationCard {
+    class SelectionContainer {
       <<side panel>>
       +showSelection(segments)
       +showTranslation(text)
     }
-    class TermsCard {
+    class DictionaryContainer {
       <<side panel>>
       +showEntries(entries)
     }
@@ -114,8 +114,8 @@ classDiagram
   BackgroundWorker --> SessionStorage : save selection
   App ..> SessionStorage : read selected text
 
-  App *-- TranslationCard : shows translation
-  App *-- TermsCard : shows dictionary entries
+  App *-- SelectionContainer : shows translation
+  App *-- DictionaryContainer : shows dictionary entries
 
   App --> Decomposers : split text
   App --> DictionarySearch : search terms
@@ -144,9 +144,10 @@ src/
 │   ├── content.ts          watches for highlighted text, and copied text on Google Docs
 │   └── sidepanel/          UI display
 │       ├── App.tsx
-│       ├── components/     rendering only
-│       │   ├── cards/
-│       │   └── texts/
+│       ├── sections/       rendering only, nested as on screen
+│       │   ├── SelectionContainer/
+│       │   └── DictionaryContainer/
+│       ├── ui/             reusable components
 │       └── hooks/          state and logic
 │
 ├── services/               core logic

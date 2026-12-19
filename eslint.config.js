@@ -24,7 +24,7 @@ export default defineConfig(
   {
     // Components only render. They get their data through a hook, so they
     // may import types from a service but nothing else.
-    files: ['src/entrypoints/sidepanel/components/**/*.{ts,tsx}'],
+    files: ['src/entrypoints/sidepanel/{sections,ui}/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': 'off',
       '@typescript-eslint/no-restricted-imports': [

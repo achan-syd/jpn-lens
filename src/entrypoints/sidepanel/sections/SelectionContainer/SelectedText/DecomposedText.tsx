@@ -1,5 +1,5 @@
 import type {TextSegment} from '@/services/decomposers';
-import {ReadingText} from './ReadingText';
+import {ReadingText} from '@/entrypoints/sidepanel/ui/ReadingText/ReadingText';
 
 type DecomposedTextProperties = {
   segments: TextSegment[];

@@ -1,15 +1,15 @@
 import type {ReactNode} from 'react';
 
-type TranslationCardProperties = {
+type SelectionContainerProperties = {
   selectedText: ReactNode;
   translatedText: ReactNode;
 };
 
 /** One card: the selection, with its translation below. */
-export function TranslationCard({
+export function SelectionContainer({
   selectedText,
   translatedText,
-}: TranslationCardProperties) {
+}: SelectionContainerProperties) {
   return (
     <div className="selection-card">
       {selectedText}

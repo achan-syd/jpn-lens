@@ -1,14 +1,17 @@
 import type {DictionaryEntry} from '@/services/dictionary-search';
-import {CompactEntry} from '../texts/CompactEntry';
-import {FullEntry} from '../texts/FullEntry';
+import {CompactEntry} from './CompactEntry/CompactEntry';
+import {FullEntry} from './FullEntry/FullEntry';
 
-type TermsCardProperties = {
+type DictionaryContainerProperties = {
   entries: readonly DictionaryEntry[];
   isFull: boolean;
 };
 
 /** The entries, each in full when `isFull`, else in short. */
-export function TermsCard({entries, isFull}: TermsCardProperties) {
+export function DictionaryContainer({
+  entries,
+  isFull,
+}: DictionaryContainerProperties) {
   return (
     <div className="terms-card">
       <h2 className="terms-title">Terms</h2>
