@@ -45,6 +45,7 @@ export default function App() {
           <DictionaryContainer
             entries={dictionaryEntries}
             isFull={decomposedPassage.length === 1}
+            language={selectedText.language}
           />
         </>
       )}

@@ -1,14 +1,17 @@
 import type {ReadingPair} from '@/services/decomposers';
 import type {
   DictionaryEntry,
-  Example as ExampleSentence,
   JapaneseEntry,
 } from '@/services/dictionary-search';
 import {toJlptLevelColors} from '@/entrypoints/sidepanel/hooks/jlptLevelColors';
-import {useReadingPairs} from '@/entrypoints/sidepanel/hooks/useReadingPairs';
 import {ReadingText} from '@/entrypoints/sidepanel/ui/ReadingText/ReadingText';
+import {ExampleSentence} from '../ExampleSentence/ExampleSentence';
 
 type DetailedEntryProperties = {
+  entry: DictionaryEntry;
+};
+
+type BadgesProperties = {
   entry: DictionaryEntry;
 };
 
@@ -24,17 +27,15 @@ export function DetailedEntry({entry}: DetailedEntryProperties) {
         {entry.senses.map((sense, index) => (
           <li key={index}>
             {sense.meanings.join('; ')}
-            {sense.examples[0] && <Example example={sense.examples[0]} />}
+            {sense.examples[0] && (
+              <ExampleSentence example={sense.examples[0]} />
+            )}
           </li>
         ))}
       </ol>
     </div>
   );
 }
-
-type BadgesProperties = {
-  entry: DictionaryEntry;
-};
 
 /** Small labels under the word: common, and JLPT level if it has one. */
 function Badges({entry}: BadgesProperties) {
@@ -57,25 +58,6 @@ function Badges({entry}: BadgesProperties) {
 
 function isJapanese(entry: DictionaryEntry): entry is JapaneseEntry {
   return 'jlptLevel' in entry;
-}
-
-type ExampleProperties = {
-  example: ExampleSentence;
-};
-
-/** The sentence with readings above kanji, and its translation below. */
-function Example({example}: ExampleProperties) {
-  const readingPairs = useReadingPairs(example.text);
-  return (
-    <div className="term-example">
-      {readingPairs.length === 0 ? (
-        <p>{example.text}</p>
-      ) : (
-        <ReadingText readingPairs={readingPairs} />
-      )}
-      <p>{example.translation}</p>
-    </div>
-  );
 }
 
 /** The term with its reading above; a word written as read needs none. */
