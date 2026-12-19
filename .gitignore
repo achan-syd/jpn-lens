@@ -26,6 +26,9 @@ public/jmdict/
 # JLPT levels (downloaded by `pnpm jlpt`)
 public/jlpt/
 
+# Tatoeba sentences (downloaded by `pnpm tatoeba`)
+public/tatoeba/
+
 # Playwright
 test-results/
 playwright-report/

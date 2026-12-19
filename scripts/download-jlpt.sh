@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Download the pinned JLPT vocabulary lists into public/
 set -euo pipefail
+cd "$(dirname "$0")/.."
 
 # Bump both together
 commit='1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0'
@@ -16,10 +17,16 @@ out=public/jlpt/jlpt.json
 stamp=node_modules/.cache/jlpt-version
 [[ -f $out && -f $stamp && $(<"$stamp") == "$commit" ]] && exit 0
 
+for tool in curl shasum node; do
+    command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }
+done
+
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 for level in n1 n2 n3 n4 n5; do
-    curl -fL "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/$commit/src/$level.csv" -o "$tmp/$level.csv"
+    curl --fail --location --retry 3 --proto '=https' \
+        "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/$commit/src/$level.csv" \
+        -o "$tmp/$level.csv"
 done
 (cd "$tmp" && printf '%s\n' "${checksums[@]}" | shasum -a 256 -c -)
 node scripts/build-jlpt.mjs "$tmp" > "$tmp/jlpt.json"

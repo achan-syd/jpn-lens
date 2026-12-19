@@ -28,6 +28,7 @@
     "prepare": "husky",
     "jmdict": "bash scripts/download-jmdict.sh",
     "jlpt": "bash scripts/download-jlpt.sh",
+    "tatoeba": "bash scripts/download-tatoeba.sh",
     "copy-dict": "mkdir -p public/dict && cp node_modules/@patdx/kuromoji/dict/*.dat.gz public/dict/"
   },
   "dependencies": {

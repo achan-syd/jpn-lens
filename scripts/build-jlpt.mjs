@@ -1,19 +1,33 @@
-// Turns the JLPT csv files in a folder into one JSON lookup of "word|reading" to level
+// Builds a "word|reading" to level lookup from the JLPT csv files
 import {readFileSync} from 'node:fs';
 import {parse} from 'csv-parse/sync';
-import {argv, stdout} from 'node:process';
+import {argv, exit, stderr, stdout} from 'node:process';
 
-// Easiest first, so a word in several levels keeps the easiest
+// Easiest first
 const LEVELS = [5, 4, 3, 2, 1];
 
-const [, , folder] = argv;
-stdout.write(JSON.stringify(buildLookup(folder)));
+const MIN_WORDS = 5000;
 
+const [, , folder] = argv;
+if (!folder) {
+  stderr.write('usage: build-jlpt.mjs <csv folder>\n');
+  exit(1);
+}
+
+const lookup = buildLookup(folder);
+if (lookup.size < MIN_WORDS) {
+  throw new Error(`Only ${lookup.size} words, the lists look broken`);
+}
+stdout.write(JSON.stringify(Object.fromEntries(lookup)));
+
+/** Each "word|reading" with its easiest level. */
 function buildLookup(folder) {
-  const lookup = {};
+  const lookup = new Map();
   for (const level of LEVELS) {
     for (const {expression, reading} of readRows(`${folder}/n${level}.csv`)) {
-      for (const key of toKeys(expression, reading)) lookup[key] ??= level;
+      for (const key of toKeys(expression, reading)) {
+        if (!lookup.has(key)) lookup.set(key, level);
+      }
     }
   }
   return lookup;
@@ -25,7 +39,7 @@ function readRows(path) {
 
 /** Every "word|reading" a row stands for. */
 function toKeys(expression, reading) {
-  const isAffix = /[～〜]/.test(expression); // not a word
+  const isAffix = /[～〜]/.test(expression);
   if (isAffix) return [];
 
   const words = splitVariants(expression);

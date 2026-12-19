@@ -3,7 +3,7 @@ default:
     @just --list
 
 # Set up everything needed for development
-setup: && deps jmdict jlpt
+setup: && deps jmdict jlpt tatoeba
     #!/usr/bin/env bash
     set -euo pipefail
     for tool in node pnpm shellcheck; do
@@ -21,6 +21,10 @@ jmdict:
 # Download the JLPT vocabulary levels, if missing or outdated
 jlpt:
     pnpm jlpt
+
+# Download the latest Tatoeba example sentences, replacing any older ones
+tatoeba:
+    pnpm tatoeba
 
 # Run in dev mode with hot reload
 dev:
