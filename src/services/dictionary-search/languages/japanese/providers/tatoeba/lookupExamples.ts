@@ -41,7 +41,6 @@ async function findSentenceNumbers(
   return new Set(toKeys(entry).flatMap(key => index[key] ?? []));
 }
 
-/** The index keys of the word: with its reading, then without. */
 function toKeys({term, reading}: DictionaryEntry): string[] {
   return reading === null ? [term] : [`${term}|${reading}`, term];
 }

@@ -13,7 +13,6 @@ type ExampleCard = {
   isLoading: boolean;
 };
 
-/** A result with the request it answers, to tell if it is still the current one. */
 type LoadedPage = {
   entry: DictionaryEntry;
   language: LanguageID;
@@ -30,7 +29,6 @@ type LoadedTotal = {
 const PAGE_SIZE = 10;
 const NO_EXAMPLES: readonly Example[] = [];
 
-/** One page of the entry's example sentences, counting pages from 1. */
 export function useExamples(
   entry: DictionaryEntry,
   language: LanguageID | null,
@@ -46,7 +44,6 @@ export function useExamples(
   };
 }
 
-/** The examples of one page; null until they are found. */
 function useExamplePage(
   entry: DictionaryEntry,
   language: LanguageID | null,
@@ -81,7 +78,6 @@ function useExamplePage(
   return isCurrent ? loaded.examples : null;
 }
 
-/** How many examples the word has in all; 0 until counted. */
 function useExampleTotal(
   entry: DictionaryEntry,
   language: LanguageID | null,
