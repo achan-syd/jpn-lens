@@ -113,3 +113,27 @@
 @utility term-example {
   @apply mt-1 text-sm text-muted;
 }
+
+@utility term-examples {
+  @apply mt-4 border-t border-border pt-3;
+}
+
+@utility term-examples-title {
+  @apply text-sm font-semibold text-muted;
+}
+
+@utility term-examples-list {
+  @apply mt-2 space-y-3;
+}
+
+@utility term-examples-status {
+  @apply mt-2 text-sm text-muted;
+}
+
+@utility pager {
+  @apply mt-3 flex justify-center gap-4 text-muted;
+}
+
+@utility pager-button {
+  @apply enabled:hover:text-text disabled:opacity-30;
+}

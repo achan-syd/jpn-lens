@@ -25,8 +25,21 @@ export type DictionaryEntry = {
   readonly senses: readonly Sense[];
 };
 
+export type ExampleOrder = 'shortest' | 'longest';
+
+export type LookupOptions = {
+  readonly offset?: number;
+  readonly limit?: number;
+  readonly order?: ExampleOrder;
+};
+
 /** What each language provides to search its segments. */
 export interface LanguageSearch {
   /** The entry of every segment that has one, in order. */
   searchTerms(passage: readonly TextSegment[]): Promise<DictionaryEntry[]>;
+  lookupExamples(
+    entry: DictionaryEntry,
+    options?: LookupOptions,
+  ): Promise<Example[]>;
+  countExamples(entry: DictionaryEntry): Promise<number>;
 }

@@ -1,11 +1,18 @@
 import type {DictionaryEntry} from '@/services/dictionary-search';
+import type {LanguageID} from '@/services/languages';
 import {DetailedEntry} from '../DetailedEntry/DetailedEntry';
+import {ExampleCard} from './ExampleCard/ExampleCard';
 
 type FullEntryProperties = {
   entry: DictionaryEntry;
+  language: LanguageID | null;
 };
 
-/** Everything about an entry; for now the same as the detailed one. */
-export function FullEntry({entry}: FullEntryProperties) {
-  return <DetailedEntry entry={entry} />;
+export function FullEntry({entry, language}: FullEntryProperties) {
+  return (
+    <div>
+      <DetailedEntry entry={entry} />
+      <ExampleCard entry={entry} language={language} />
+    </div>
+  );
 }
