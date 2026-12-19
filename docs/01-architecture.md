@@ -53,7 +53,8 @@ classDiagram
     class ContentScript {
       <<page>>
       +watchHighlights()
-      +sendText(text)
+      +watchCopies()
+      +send(text)
     }
     class BackgroundWorker {
       <<page>>
@@ -99,6 +100,10 @@ classDiagram
       <<library>>
       +lookUp(word) Entry
     }
+    class JLPT {
+      <<library>>
+      +levelOf(word, reading) Level
+    }
     class ChromeTranslator {
       <<library>>
       +translate(text) string
@@ -120,6 +125,8 @@ classDiagram
   Kuromoji ..> Decomposers : tokens
   DictionarySearch --> JMdict : look up word
   JMdict ..> DictionarySearch : entry
+  DictionarySearch --> JLPT : look up level
+  JLPT ..> DictionarySearch : level
   Translation --> ChromeTranslator : translate text
   ChromeTranslator ..> Translation : translation
 ```
@@ -134,7 +141,7 @@ src/
 ├── config/                 feature flags per build mode
 ├── entrypoints/            what Chrome loads
 │   ├── background/         handles highlights and the right-click menu
-│   ├── content.ts          watches for highlighted text
+│   ├── content.ts          watches for highlighted text, and copied text on Google Docs
 │   └── sidepanel/          UI display
 │       ├── App.tsx
 │       ├── components/     rendering only
