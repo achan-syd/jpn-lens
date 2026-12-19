@@ -2,7 +2,9 @@ import type {ReadingPair} from '@/services/decomposers';
 import type {
   DictionaryEntry,
   Example as ExampleSentence,
+  JapaneseEntry,
 } from '@/services/dictionary-search';
+import {toJlptLevelClass} from '../../hooks/jlptLevelClass';
 import {useReadingPairs} from '../../hooks/useReadingPairs';
 import {ReadingText} from './ReadingText';
 
@@ -10,14 +12,14 @@ type DetailedEntryProperties = {
   entry: DictionaryEntry;
 };
 
-/** The whole entry: the word, a common badge, then every definition. */
+/** The whole entry: the word, its badges, then every definition. */
 export function DetailedEntry({entry}: DetailedEntryProperties) {
   return (
     <div>
       <div className="term-word-detailed">
         <ReadingText readingPairs={toReadingPairs(entry)} />
       </div>
-      {entry.isCommon && <p className="term-badge">Common word</p>}
+      <Badges entry={entry} />
       <ol className="term-definitions">
         {entry.senses.map((sense, index) => (
           <li key={index}>
@@ -28,6 +30,33 @@ export function DetailedEntry({entry}: DetailedEntryProperties) {
       </ol>
     </div>
   );
+}
+
+type BadgesProperties = {
+  entry: DictionaryEntry;
+};
+
+/** Small labels under the word: common, and JLPT level if it has one. */
+function Badges({entry}: BadgesProperties) {
+  const jlptLevel = isJapanese(entry) ? entry.jlptLevel : null;
+  if (!entry.isCommon && jlptLevel === null) return null;
+
+  return (
+    <div className="term-badges">
+      {entry.isCommon && (
+        <span className="term-badge term-badge-common">Common Word</span>
+      )}
+      {jlptLevel !== null && (
+        <span className={`term-badge ${toJlptLevelClass(jlptLevel)}`}>
+          JLPT N{jlptLevel}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function isJapanese(entry: DictionaryEntry): entry is JapaneseEntry {
+  return 'jlptLevel' in entry;
 }
 
 type ExampleProperties = {

@@ -87,9 +87,19 @@
   @apply text-2xl;
 }
 
-/* A label under the word, e.g. "Common word". */
+/* The labels under a word. */
+@utility term-badges {
+  @apply mt-2 flex flex-wrap gap-1.5;
+}
+
+/* One label, the same width as the others; colors come from the component. */
 @utility term-badge {
-  @apply mt-2 inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-px text-xs font-medium text-muted;
+  @apply w-24 rounded-sm border py-px text-center text-xs font-medium;
+}
+
+/* The neutral label; JLPT labels get their colors from the component. */
+@utility term-badge-common {
+  @apply border-border bg-surface-muted text-muted;
 }
 
 /* Every definition of a word, numbered. */

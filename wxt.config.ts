@@ -17,9 +17,10 @@ export default defineConfig({
     chromiumArgs: ['--user-data-dir=./.wxt/chrome-data'],
   },
   hooks: {
-    // Fetch JMdict before public/ is copied
+    // Fetch the dictionaries before public/ is copied
     'build:before': () => {
       execSync('bash scripts/download-jmdict.sh', {stdio: 'inherit'});
+      execSync('bash scripts/download-jlpt.sh', {stdio: 'inherit'});
     },
   },
   manifest: {

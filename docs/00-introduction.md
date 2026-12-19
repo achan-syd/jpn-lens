@@ -23,6 +23,7 @@ All commands (run `just` on its own to list them):
 just setup      # set up everything needed for development
 just deps       # install dependencies
 just jmdict     # download the English dictionary, if missing or outdated
+just jlpt       # download the JLPT levels, if missing or outdated
 just dev        # run in dev mode with hot reload
 just dev-stage  # run in staging mode, with the staging features on
 just build      # production build
@@ -52,6 +53,7 @@ Libraries and data:
 - **[JMdict](https://www.edrdg.org/jmdict/j_jmdict.html):** the Japanese-English dictionary data.
 - **[jmdict-simplified](https://github.com/scriptin/jmdict-simplified):** JMdict as JSON, linked to example sentences.
 - **[Tatoeba](https://tatoeba.org):** example sentence database.
+- **[open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks):** JLPT vocabulary levels, from [tanos.co.uk](https://www.tanos.co.uk/jlpt/).
 
 Chrome's built-in translator handles translation, so there's nothing to install for it.
 

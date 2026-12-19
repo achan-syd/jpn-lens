@@ -1,6 +1,7 @@
 import type {JapaneseEntry} from '../../model/types';
 import type {Example} from '../../../../model/types';
 import type {JmdictExample, JmdictWord} from './jmdictTypes';
+import {matchJlptLevel} from '../jlpt/matchJlptLevel';
 import {loadDictionary} from './loadDictionary';
 
 const ALL_KANJI = '*';
@@ -34,7 +35,10 @@ function toSpellings(entry: JmdictWord) {
   return [...entry.kanji, ...entry.kana];
 }
 
-function toEntry(entry: JmdictWord, word: string): JapaneseEntry {
+async function toEntry(
+  entry: JmdictWord,
+  word: string,
+): Promise<JapaneseEntry> {
   const reading = findReading(entry, word);
   return {
     id: entry.id,
@@ -46,6 +50,7 @@ function toEntry(entry: JmdictWord, word: string): JapaneseEntry {
       examples: sense.examples.flatMap(toExample),
     })),
     isCommon: isWordCommon(entry, word),
+    jlptLevel: await matchJlptLevel(word, reading),
   };
 }
 

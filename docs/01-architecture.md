@@ -164,6 +164,7 @@ src/
 │   │       └── japanese/
 │   │           ├── model/
 │   │           └── providers/
+│   │               ├── jlpt/
 │   │               └── jmdict/
 │   │
 │   ├── retrieval/          saves and reads the highlighted text
