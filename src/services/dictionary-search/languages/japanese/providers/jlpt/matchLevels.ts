@@ -10,7 +10,7 @@ type JlptLevels = Readonly<Record<string, JlptLevel>>;
 let levelsPromise: Promise<JlptLevels> | undefined;
 
 /** The JLPT level of a word read a certain way, or null if it's in no list. */
-export async function matchJlptLevel(
+export async function matchLevels(
   word: string,
   reading: string,
 ): Promise<JlptLevel | null> {

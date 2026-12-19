@@ -1,7 +1,7 @@
 import type {JapaneseEntry} from '../../model/types';
 import type {Example} from '../../../../model/types';
 import type {JmdictExample, JmdictWord} from './jmdictTypes';
-import {matchJlptLevel} from '../jlpt/matchJlptLevel';
+import {matchLevels} from '../jlpt/matchLevels';
 import {loadDictionary} from './loadDictionary';
 
 const ALL_KANJI = '*';
@@ -50,7 +50,7 @@ async function toEntry(
       examples: sense.examples.flatMap(toExample),
     })),
     isCommon: isWordCommon(entry, word),
-    jlptLevel: await matchJlptLevel(word, reading),
+    jlptLevel: await matchLevels(word, reading),
   };
 }
 
