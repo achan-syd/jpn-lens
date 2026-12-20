@@ -142,3 +142,12 @@
 @utility pager-button {
   @apply enabled:hover:text-text disabled:opacity-30;
 }
+
+/* Entry that can expand, with its button in the top right */
+@utility term-expandable {
+  @apply relative;
+}
+
+@utility term-expand-button {
+  @apply absolute top-0 right-0 text-muted hover:text-text;
+}
