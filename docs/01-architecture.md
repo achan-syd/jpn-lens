@@ -146,6 +146,7 @@ src/
 │       ├── App.tsx
 │       ├── screens/
 │       │   ├── EmptyScreen/
+│       │   ├── SetupScreen/
 │       │   └── SelectionScreen/
 │       │       ├── SelectionContainer/
 │       │       └── DictionaryContainer/

@@ -158,20 +158,48 @@
   @apply absolute top-0 right-0 text-muted hover:text-text;
 }
 
-/* Screen shown when nothing is highlighted */
-@utility empty-state {
+/* Card in the middle of a whole-panel screen */
+@utility screen-card {
   @apply flex flex-1 flex-col items-center justify-center gap-3;
   @apply border border-dashed border-border px-8 py-12 text-center;
 }
 
-@utility empty-icon {
+@utility screen-icon {
   @apply text-muted;
 }
 
-@utility empty-title {
+@utility screen-title {
   @apply text-lg font-semibold;
 }
 
-@utility empty-hint {
+@utility screen-hint {
   @apply max-w-64 text-sm text-muted;
+}
+
+/* Install and decline buttons */
+@utility setup-actions {
+  @apply mt-2 flex flex-col items-center gap-2;
+}
+
+@utility primary-button {
+  @apply w-32 border border-text bg-text py-1.5 text-sm font-medium text-surface;
+  @apply hover:opacity-90;
+}
+
+@utility secondary-button {
+  @apply w-32 border border-border bg-surface py-1.5 text-sm font-medium;
+  @apply hover:bg-surface-muted;
+}
+
+@utility screen-link {
+  @apply underline hover:text-text;
+}
+
+/* Download progress */
+@utility setup-progress {
+  @apply mt-2 h-1 w-48 bg-border;
+}
+
+@utility setup-progress-bar {
+  @apply h-full bg-accent;
 }

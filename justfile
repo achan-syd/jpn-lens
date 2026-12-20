@@ -26,8 +26,16 @@ jlpt:
 tatoeba:
     pnpm tatoeba
 
-# Run in dev mode with hot reload
-dev:
+# Run in dev mode with hot reload; -r or --reset starts with a fresh Chrome profile
+dev *flags:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for flag in {{ flags }}; do
+        case "$flag" in
+            -r | --reset) rm -rf .wxt/chrome-data ;;
+            *) echo "unknown flag: $flag" >&2; exit 1 ;;
+        esac
+    done
     pnpm dev
 
 # Run in staging mode: the features staging turns on
