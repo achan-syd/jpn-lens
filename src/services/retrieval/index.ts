@@ -1,5 +1,6 @@
 export {
   saveSelectedText,
+  clearSelectedText,
   getSelectedText,
   watchSelectedText,
 } from './storage/selectedText';

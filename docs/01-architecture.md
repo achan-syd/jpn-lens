@@ -144,10 +144,12 @@ src/
 │   ├── content.ts          watches for highlighted text, and copied text on Google Docs
 │   └── sidepanel/          UI display
 │       ├── App.tsx
-│       ├── sections/       rendering only, nested as on screen
-│       │   ├── SelectionContainer/
-│       │   └── DictionaryContainer/
-│       ├── ui/             reusable components
+│       ├── screens/
+│       │   ├── EmptyScreen/
+│       │   └── SelectionScreen/
+│       │       ├── SelectionContainer/
+│       │       └── DictionaryContainer/
+│       ├── ui/
 │       └── hooks/          state and logic
 │
 ├── services/               core logic

@@ -25,7 +25,13 @@
 
 /* Highlighted text card */
 @utility selection-card {
-  @apply border border-border bg-surface-muted p-4 text-selection leading-readings;
+  @apply relative border border-border bg-surface-muted p-4;
+  @apply text-selection leading-readings;
+}
+
+/* Button that clears the selection */
+@utility selection-clear-button {
+  @apply absolute top-3 right-3 text-muted hover:text-text;
 }
 
 /* Translation under the highlighted text */
@@ -150,4 +156,22 @@
 
 @utility term-expand-button {
   @apply absolute top-0 right-0 text-muted hover:text-text;
+}
+
+/* Screen shown when nothing is highlighted */
+@utility empty-state {
+  @apply flex flex-1 flex-col items-center justify-center gap-3;
+  @apply border border-dashed border-border px-8 py-12 text-center;
+}
+
+@utility empty-icon {
+  @apply text-muted;
+}
+
+@utility empty-title {
+  @apply text-lg font-semibold;
+}
+
+@utility empty-hint {
+  @apply max-w-64 text-sm text-muted;
 }
