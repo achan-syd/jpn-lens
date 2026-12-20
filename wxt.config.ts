@@ -26,6 +26,7 @@ export default defineConfig({
   manifest: {
     name: 'jpn-lens',
     permissions: ['contextMenus', 'sidePanel', 'storage'],
+    action: {default_title: 'jpn-lens'},
   },
   vite: ({mode}) => ({
     plugins: [
