@@ -29,10 +29,7 @@ export function HighlightedText({segments}: HighlightedTextProperties) {
   return (
     <p className="leading-readings">
       {segments.map((segment, index) => (
-        <span
-          key={index}
-          className={`rounded-sm ${toHighlightClass(segment, index)}`}
-        >
+        <span key={index} className={toHighlightClass(segment, index)}>
           <ReadingPairs readingPairs={segment.readingPairs} />
         </span>
       ))}
