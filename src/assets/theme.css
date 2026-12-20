@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 
-/* Design tokens. Components use semantic classes (bg-surface, text-muted),
-   so restyling the UI means editing these values. */
+/* Design tokens */
 @theme {
   --color-surface: #fff;
   --color-surface-muted: #f5f5f4;
@@ -10,32 +9,31 @@
   --color-muted: #78716c;
   --color-accent: #4f46e5;
   --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --radius-card: 0.75rem;
 
-  /* Highlighted text size. */
+  /* Highlighted text size */
   --text-selection: 1.375rem;
 
-  /* Text with readings: all relative, so it scales with the font size. */
+  /* Text with readings */
   --text-reading: 0.5em;
   --leading-readings: 1.9;
 }
 
-/* Gap between the kanji and its reading, relative to the reading size. */
+/* Gap between kanji and reading */
 :root {
   --reading-gap: 0.2em;
 }
 
-/* The card that shows the highlighted text and its translation. */
+/* Highlighted text card */
 @utility selection-card {
-  @apply rounded-card border border-border bg-surface-muted p-4 text-selection leading-readings;
+  @apply border border-border bg-surface-muted p-4 text-selection leading-readings;
 }
 
-/* The translation, divided from the text above it. */
+/* Translation under the highlighted text */
 @utility translated-text {
   @apply mt-3 border-t border-border pt-3 text-base leading-normal;
 }
 
-/* Kanji with a reading above; a long reading pads the sides, never spreads the kanji. */
+/* Kanji with its reading above */
 @utility reading-pair {
   position: relative;
   display: inline-block;
@@ -48,7 +46,7 @@
   padding-inline: calc(var(--overflow) / 2);
 }
 
-/* The reading, always the same size, centered over the kanji. */
+/* Reading above the kanji */
 @utility kanji-reading {
   @apply text-muted;
 
@@ -61,21 +59,21 @@
   font-size: var(--text-reading);
 }
 
-/* The card that lists dictionary terms; fills the rest of the page. */
+/* Dictionary terms card */
 @utility terms-card {
-  @apply mt-3 flex-1 rounded-card border border-border bg-surface p-4;
+  @apply mt-3 flex-1 border border-border bg-surface p-4;
 }
 
 @utility terms-title {
   @apply mb-2 text-sm font-semibold text-muted;
 }
 
-/* One term: the word with its reading, meaning below. */
+/* One dictionary term */
 @utility term-row {
   @apply border-t border-border pt-4 pb-3 first:border-t-0 first:pt-2;
 }
 
-/* Smaller than the selection; readings scale with it. */
+/* Word in the compact entry */
 @utility term-word {
   @apply text-lg;
 }
@@ -84,36 +82,37 @@
   @apply text-base;
 }
 
-/* Bigger than term-word; used when a single word is shown in full. */
+/* Word in the detailed entry */
 @utility term-word-detailed {
   @apply text-2xl;
 }
 
-/* The labels under a word. */
+/* Badges under the word */
 @utility term-badges {
   @apply mt-2 flex flex-wrap gap-1.5;
 }
 
-/* One label, the same width as the others; colors come from the component. */
+/* Badge */
 @utility term-badge {
-  @apply w-24 rounded-sm border py-px text-center text-xs font-medium;
+  @apply w-24 border py-px text-center text-xs font-medium;
 }
 
-/* The neutral label; JLPT labels get their colors from the component. */
+/* Common word badge */
 @utility term-badge-common {
   @apply border-border bg-surface-muted text-muted;
 }
 
-/* Every definition of a word, numbered. */
+/* Numbered definitions */
 @utility term-definitions {
   @apply mt-2 list-decimal space-y-1 pl-5 text-base;
 }
 
-/* An example sentence under a definition. */
+/* Example sentence under a definition */
 @utility term-example {
   @apply mt-1 text-sm text-muted;
 }
 
+/* Example sentences card */
 @utility term-examples {
   @apply mt-4 border-t border-border pt-3;
 }
@@ -123,17 +122,32 @@
 }
 
 @utility term-examples-list {
-  @apply mt-2 space-y-3;
+  @apply mt-2 space-y-2;
+}
+
+/* Box around one example sentence */
+@utility term-example-box {
+  @apply border border-border bg-surface-muted/20 p-3;
 }
 
 @utility term-examples-status {
   @apply mt-2 text-sm text-muted;
 }
 
+/* Page buttons */
 @utility pager {
   @apply mt-3 flex justify-center gap-4 text-muted;
 }
 
 @utility pager-button {
   @apply enabled:hover:text-text disabled:opacity-30;
+}
+
+/* Entry that can expand, with its button in the top right */
+@utility term-expandable {
+  @apply relative;
+}
+
+@utility term-expand-button {
+  @apply absolute top-0 right-0 text-muted hover:text-text;
 }

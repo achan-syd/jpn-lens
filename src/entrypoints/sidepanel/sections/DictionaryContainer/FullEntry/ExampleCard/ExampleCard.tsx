@@ -23,7 +23,7 @@ export function ExampleCard({entry, language}: ExampleCardProperties) {
       ) : (
         <ul className="term-examples-list">
           {examples.map(example => (
-            <li key={example.text}>
+            <li key={example.text} className="term-example-box">
               <ExampleSentence example={example} />
             </li>
           ))}

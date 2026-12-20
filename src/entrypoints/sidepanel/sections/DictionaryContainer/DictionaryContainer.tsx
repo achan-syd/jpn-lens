@@ -1,6 +1,6 @@
 import type {DictionaryEntry} from '@/services/dictionary-search';
 import type {LanguageID} from '@/services/languages';
-import {CompactEntry} from './CompactEntry/CompactEntry';
+import {ExpandableEntry} from './ExpandableEntry/ExpandableEntry';
 import {FullEntry} from './FullEntry/FullEntry';
 
 type DictionaryContainerProperties = {
@@ -9,7 +9,7 @@ type DictionaryContainerProperties = {
   language: LanguageID | null;
 };
 
-/** The entries, each in full when `isFull`, else in short. */
+/** The entries, each in full when `isFull`, else in short and expandable. */
 export function DictionaryContainer({
   entries,
   isFull,
@@ -24,7 +24,7 @@ export function DictionaryContainer({
             {isFull ? (
               <FullEntry entry={entry} language={language} />
             ) : (
-              <CompactEntry entry={entry} />
+              <ExpandableEntry entry={entry} />
             )}
           </li>
         ))}

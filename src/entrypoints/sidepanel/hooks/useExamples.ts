@@ -7,6 +7,9 @@ import {
 } from '@/services/dictionary-search';
 import type {LanguageID} from '@/services/languages';
 
+const PAGE_SIZE = 10;
+const NO_EXAMPLES: readonly Example[] = [];
+
 type ExampleCard = {
   examples: readonly Example[];
   pageCount: number;
@@ -25,9 +28,6 @@ type LoadedTotal = {
   language: LanguageID;
   total: number;
 };
-
-const PAGE_SIZE = 10;
-const NO_EXAMPLES: readonly Example[] = [];
 
 export function useExamples(
   entry: DictionaryEntry,
