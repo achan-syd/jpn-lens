@@ -32,6 +32,13 @@ export async function saveSelectedText(
   });
 }
 
+/** Forget the saved selection. */
+export async function clearSelectedText(): Promise<void> {
+  await browser.storage.session.set({
+    [SELECTED_TEXT_STORAGE_KEY]: EMPTY_SELECTED_TEXT,
+  });
+}
+
 /** Read the saved selection, or an empty one if nothing is saved. */
 export async function getSelectedText(): Promise<SelectedText> {
   const storedValues = await browser.storage.session.get(
