@@ -16,16 +16,24 @@ tools:
     #!/usr/bin/env bash
     set -euo pipefail
     if command -v apt-get >/dev/null; then
-        sudo apt-get install -y nodejs npm shellcheck curl bzip2
+        install='sudo apt-get install -y'; shellcheck=shellcheck
     elif command -v dnf >/dev/null; then
-        sudo dnf install -y nodejs npm ShellCheck curl bzip2
+        install='sudo dnf install -y'; shellcheck=ShellCheck
     elif command -v pacman >/dev/null; then
-        sudo pacman -S --needed --noconfirm nodejs npm shellcheck curl bzip2
+        install='sudo pacman -S --needed --noconfirm'; shellcheck=shellcheck
     else
         echo "Install node, pnpm, shellcheck, curl and bzip2 yourself" >&2
         exit 1
     fi
-    command -v pnpm >/dev/null || sudo npm install --global pnpm
+    packages=()
+    command -v node >/dev/null || packages+=(nodejs npm)
+    command -v shellcheck >/dev/null || packages+=("$shellcheck")
+    command -v curl >/dev/null || packages+=(curl)
+    command -v bzcat >/dev/null || packages+=(bzip2)
+    [[ ${#packages[@]} -eq 0 ]] || $install "${packages[@]}"
+    if ! command -v pnpm >/dev/null; then
+        if command -v corepack >/dev/null; then corepack enable pnpm; else npm install --global pnpm; fi
+    fi
 
 # Install dependencies
 deps:
