@@ -14,7 +14,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 tag=${version/+/%2B}
 curl -fL "https://github.com/scriptin/jmdict-simplified/releases/download/$tag/jmdict-examples-eng-$tag.json.tgz" -o "$tmp/jmdict.tgz"
-echo "$sha  $tmp/jmdict.tgz" | shasum -a 256 -c -
+echo "$sha  $tmp/jmdict.tgz" | bash "$(dirname "$0")/sha256check.sh"
 tar -xzOf "$tmp/jmdict.tgz" > "$tmp/jmdict.json"
 
 mkdir -p "${out%/*}" "${stamp%/*}"
