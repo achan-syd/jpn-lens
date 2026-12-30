@@ -25,7 +25,7 @@ just deps       # install dependencies
 just jmdict     # download the English dictionary, if missing or outdated
 just jlpt       # download the JLPT levels, if missing or outdated
 just tatoeba    # download the latest example sentences, replacing older ones
-just dev        # run in dev mode with hot reload
+just dev        # run in dev mode with hot reload, -r starts fresh
 just stage      # run in staging mode, with the staging features on
 just build      # production build
 just install    # build, then open Chrome's extensions page to load it
