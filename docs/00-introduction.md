@@ -39,7 +39,7 @@ just check      # run everything CI runs
 
 ## Requirements
 
-You need [Homebrew](https://brew.sh), [just](https://github.com/casey/just) and Chrome. `just setup` installs the rest.
+You need [just](https://github.com/casey/just) and Chrome, plus [Homebrew](https://brew.sh) on macOS or apt, dnf or pacman on Linux. `just setup` installs the rest.
 
 Built with:
 
