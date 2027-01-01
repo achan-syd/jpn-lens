@@ -8,6 +8,9 @@ const KANJI = /\p{Script=Han}/u;
 /** Text made only of kanji, e.g. 報告. */
 const ONLY_KANJI = /^\p{Script=Han}+$/u;
 
+/** Text made only of hiragana, e.g. ぐ. */
+export const ONLY_HIRAGANA = /^\p{Script=Hiragana}+$/u;
+
 /** Runs of kanji, or runs of anything else. */
 const KANJI_OR_OTHER_RUNS = /\p{Script=Han}+|[^\p{Script=Han}]+/gu;
 
