@@ -2,6 +2,7 @@ import type {ReactNode} from 'react';
 import {EmptyScreen} from './screens/EmptyScreen/EmptyScreen';
 import {SelectionScreen} from './screens/SelectionScreen/SelectionScreen';
 import {SetupScreen} from './screens/SetupScreen/SetupScreen';
+import {TabBar} from './ui/TabBar/TabBar';
 import {useSelectedText} from './hooks/useSelectedText';
 import {useTranslatorSetup} from './hooks/useTranslatorSetup';
 
@@ -11,6 +12,7 @@ export default function App() {
 
   return (
     <main className="flex min-h-screen flex-col bg-surface p-4 font-sans text-text">
+      <TabBar />
       {toScreen()}
     </main>
   );
