@@ -2,6 +2,8 @@ import type {JapaneseEntry} from '../../model/types';
 import type {Example} from '../../../../model/types';
 import type {JmdictExample, JmdictWord} from './jmdictTypes';
 import {matchLevels} from '../jlpt/matchLevels';
+import {ONLY_HIRAGANA} from '@/services/decomposers';
+import {ADJECTIVE_TAG, VERB_TAG} from './tags';
 import {loadDictionary} from './loadDictionary';
 
 const ALL_KANJI = '*';
@@ -14,6 +16,40 @@ export async function lookupWord(word: string): Promise<JapaneseEntry | null> {
   // Several can match (e.g. する), so take a common one first
   const entry = candidates.find(isCommon) ?? candidates[0];
   return entry === undefined ? null : toEntry(entry, word);
+}
+
+export async function lookupInflectedWords(
+  stem: string,
+): Promise<JapaneseEntry[]> {
+  const {words} = await loadDictionary();
+  const inflectedWords = words.filter(
+    word => isInflecting(word) && findInflectedSpelling(word, stem),
+  );
+  return Promise.all(
+    inflectedWords.map(word =>
+      toEntry(word, findInflectedSpelling(word, stem)!),
+    ),
+  );
+}
+
+function findInflectedSpelling(
+  entry: JmdictWord,
+  stem: string,
+): string | undefined {
+  const spelling = entry.kanji.find(
+    kanji => kanji.common && extendsStem(kanji.text, stem),
+  );
+  return spelling?.text;
+}
+
+function extendsStem(spelling: string, stem: string): boolean {
+  const ending = spelling.slice(stem.length);
+  return spelling.startsWith(stem) && ONLY_HIRAGANA.test(ending);
+}
+
+function isInflecting(entry: JmdictWord): boolean {
+  const tags = entry.sense.flatMap(sense => sense.partOfSpeech);
+  return tags.some(tag => tag.startsWith(VERB_TAG) || tag === ADJECTIVE_TAG);
 }
 
 function isSpelledAs(entry: JmdictWord, word: string): boolean {

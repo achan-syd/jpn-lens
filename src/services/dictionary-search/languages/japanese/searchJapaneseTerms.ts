@@ -1,5 +1,5 @@
 import type {DictionaryEntry, LanguageSearch} from '../../model/types';
-import {lookupWord} from './providers/jmdict/lookupWord';
+import {lookupInflectedWords, lookupWord} from './providers/jmdict/lookupWord';
 import {
   countExamples,
   lookupExamples,
@@ -24,7 +24,10 @@ async function searchSegments(
 ): Promise<DictionaryEntry[]> {
   // TODO: filter more, e.g. by frequency or length
   const segmentsToSearch = segments.filter(isSearchable);
-  const entries = await Promise.all(segmentsToSearch.map(searchSegment));
+  const isSingleWord = segments.length === 1;
+  const entries = await Promise.all(
+    segmentsToSearch.map(segment => searchSegment(segment, isSingleWord)),
+  );
   return removeDuplicates(entries.flat());
 }
 
@@ -33,9 +36,15 @@ function isSearchable(segment: TextSegment): boolean {
 }
 
 /** The segment's entry, then its components' entries if it is a compound. */
-async function searchSegment(segment: TextSegment): Promise<DictionaryEntry[]> {
+async function searchSegment(
+  segment: TextSegment,
+  isSingleWord: boolean,
+): Promise<DictionaryEntry[]> {
   const entry = await lookupEntryOf(segment);
-  const segmentEntries = entry === null ? [] : [entry];
+  const inflected = isSingleWord
+    ? await lookupInflectedWords(segment.text)
+    : [];
+  const segmentEntries = [...(entry === null ? [] : [entry]), ...inflected];
   if (!isCompound(segment)) return segmentEntries;
 
   const componentEntries = await searchSegments(segment.components);
